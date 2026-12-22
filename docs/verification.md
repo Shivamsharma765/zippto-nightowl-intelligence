@@ -17,3 +17,7 @@ For a manual check, pick a repeated ID in the private ledger and compare both IS
 ## Phase 2 verification
 
 Codex authored the transformation, model choices, SQL walkthrough and tests. The explicit cost-sheet benchmark is an interpretation. A second implementation using Python CSV, first-seen IDs and Decimal independently recomputed the financial totals for each city and band from raw inputs. All matched DuckDB. This checks arithmetic, not the business choice of refund liability. Five Phase 2 tests passed, including one synthetic idle store-night confined to a separate in-memory database. A tool timeout interrupted creation of the test file. Its absence was verified, it was recreated and the complete build was rerun. No manual sign-off is claimed.
+
+## Phase 3 verification
+
+Codex wrote the SQL and a separate Python raw CSV calculation. All 12 results matched, including numerator and denominator checks. The SQL uses Z suffixes for Q11 while Python counts legacy_pos. SQL Q06 subtracts the full calendar from pre-store contribution while Python uses enabled stores times 56 nights times INR 2,300. Q12 counts joined order IDs in SQL and uses assigned customer IDs with a Python Counter independently. Both retain 33,032 non-buyers. These implementations share the agreed business assumptions. The comparison does not validate random assignment or establish causality.

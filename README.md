@@ -22,3 +22,7 @@ With data/raw already populated, omit the ZIP argument. Supplying the archive ve
 ## Phase 2
 
 Read the [unit economics walkthrough](docs/economics.md). After installing requirements, run python scripts/build.py with the ZIP path or existing data/raw. This includes Phase 1 and writes validated local Parquet files to data/processed. Summary and unit_bridge in reports cover the launch period. Use python tests/test_economics.py to verify them again.
+
+## Phase 3
+
+After the Phase 2 build, run python scripts/answers.py from the repository root. It executes [12 DuckDB queries](scripts/answers.sql), checks all results against [independent raw CSV calculations](tests/verify_answers.py), then creates the [walkthrough](reports/answers.md) and [answer table with standalone queries](reports/answers.csv). Q12 reports descriptive lift only.

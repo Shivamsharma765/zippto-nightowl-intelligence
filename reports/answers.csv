@@ -1,0 +1,202 @@
+id,question,answer,method,duckdb_sql
+Q01,Cleaned deliveries across 16 weeks,"deliveries=316,981","Count one row per delivered order, including refunded deliveries. Use the full 16 weeks.",SELECT count(*) AS deliveries FROM 'data/processed/clean.parquet';
+Q02,"Net GMV by city since launch, INR","position=1, city=Bengaluru, net_gmv=32,123,771.74 / position=2, city=Mumbai, net_gmv=29,164,027.49 / position=3, city=Gurugram, net_gmv=17,017,372.66 / position=4, city=Hyderabad, net_gmv=16,815,852.52",Subtract positive refund amounts from original GMV. Rank by the resulting city totals. Attribute refunds to placement time.,"-- Run from the project root in DuckDB after scripts/build.py.
+CREATE OR REPLACE TEMP VIEW sales AS
+SELECT * FROM 'data/processed/economics.parquet' WHERE since_launch;
+
+-- Rebuild contribution from pre-store amounts and the complete calendar.
+CREATE OR REPLACE TEMP VIEW city_cm AS
+WITH volume AS (
+  SELECT city, band, count(*) AS n, sum(variable_cm) AS before_store
+  FROM sales GROUP BY city, band
+), costs AS (
+  SELECT city, 'Night' AS band, sum(fixed_cost) AS expense
+  FROM 'data/processed/nights.parquet' GROUP BY city
+)
+SELECT city, band, coalesce(n,0) AS n,
+       coalesce(before_store,0) - coalesce(expense,0) AS cm
+FROM volume FULL JOIN costs USING (city, band);
+
+SELECT rank() OVER (ORDER BY sum(gmv-refund_amount) DESC) AS position,
+       city, sum(gmv-refund_amount) AS net_gmv
+FROM sales GROUP BY city ORDER BY position, city;"
+Q03,Night share of deliveries,"night_orders=29,343, deliveries=173,726, night_pct=16.89%","Divide night deliveries by all deliveries since launch, including both bands.","-- Run from the project root in DuckDB after scripts/build.py.
+CREATE OR REPLACE TEMP VIEW sales AS
+SELECT * FROM 'data/processed/economics.parquet' WHERE since_launch;
+
+-- Rebuild contribution from pre-store amounts and the complete calendar.
+CREATE OR REPLACE TEMP VIEW city_cm AS
+WITH volume AS (
+  SELECT city, band, count(*) AS n, sum(variable_cm) AS before_store
+  FROM sales GROUP BY city, band
+), costs AS (
+  SELECT city, 'Night' AS band, sum(fixed_cost) AS expense
+  FROM 'data/processed/nights.parquet' GROUP BY city
+)
+SELECT city, band, coalesce(n,0) AS n,
+       coalesce(before_store,0) - coalesce(expense,0) AS cm
+FROM volume FULL JOIN costs USING (city, band);
+
+SELECT countif(band='Night') AS night_orders, count(*) AS deliveries,
+       round(100.0*countif(band='Night')/count(*),2) AS night_pct
+FROM sales;"
+Q04,"Average gross order value, INR","band=Day, aov=575.30 / band=Night, aov=475.08",Use gross GMV before discounts and refunds. Each delivery has equal weight.,"-- Run from the project root in DuckDB after scripts/build.py.
+CREATE OR REPLACE TEMP VIEW sales AS
+SELECT * FROM 'data/processed/economics.parquet' WHERE since_launch;
+
+-- Rebuild contribution from pre-store amounts and the complete calendar.
+CREATE OR REPLACE TEMP VIEW city_cm AS
+WITH volume AS (
+  SELECT city, band, count(*) AS n, sum(variable_cm) AS before_store
+  FROM sales GROUP BY city, band
+), costs AS (
+  SELECT city, 'Night' AS band, sum(fixed_cost) AS expense
+  FROM 'data/processed/nights.parquet' GROUP BY city
+)
+SELECT city, band, coalesce(n,0) AS n,
+       coalesce(before_store,0) - coalesce(expense,0) AS cm
+FROM volume FULL JOIN costs USING (city, band);
+
+SELECT band, round(avg(gmv),2) AS aov
+FROM sales GROUP BY band ORDER BY band;"
+Q05,On-time delivery rate,"band=Day, on_time=96,136, deliveries=144,383, on_time_pct=66.58% / band=Night, on_time=23,566, deliveries=29,343, on_time_pct=80.31%",Equality counts as on time. Compare actual and promised minutes on each delivery.,"-- Run from the project root in DuckDB after scripts/build.py.
+CREATE OR REPLACE TEMP VIEW sales AS
+SELECT * FROM 'data/processed/economics.parquet' WHERE since_launch;
+
+-- Rebuild contribution from pre-store amounts and the complete calendar.
+CREATE OR REPLACE TEMP VIEW city_cm AS
+WITH volume AS (
+  SELECT city, band, count(*) AS n, sum(variable_cm) AS before_store
+  FROM sales GROUP BY city, band
+), costs AS (
+  SELECT city, 'Night' AS band, sum(fixed_cost) AS expense
+  FROM 'data/processed/nights.parquet' GROUP BY city
+)
+SELECT city, band, coalesce(n,0) AS n,
+       coalesce(before_store,0) - coalesce(expense,0) AS cm
+FROM volume FULL JOIN costs USING (city, band);
+
+SELECT band, countif(delivered_minutes<=promised_minutes) AS on_time,
+       count(*) AS deliveries,
+       round(100.0*countif(delivered_minutes<=promised_minutes)/count(*),2) AS on_time_pct
+FROM sales GROUP BY band ORDER BY band;"
+Q06,"Contribution per delivery including idle store-nights, INR","band=Day, deliveries=144,383, cm_per_order=97.17 / band=Night, deliveries=29,343, cm_per_order=-21.52","Use 22% of (GMV less discount) plus fees less rider and packaging costs. Subtract the entire enabled-store calendar once, including idle nights. Refund liability is unspecified. See the Phase 2 sensitivity analysis.","-- Run from the project root in DuckDB after scripts/build.py.
+CREATE OR REPLACE TEMP VIEW sales AS
+SELECT * FROM 'data/processed/economics.parquet' WHERE since_launch;
+
+-- Rebuild contribution from pre-store amounts and the complete calendar.
+CREATE OR REPLACE TEMP VIEW city_cm AS
+WITH volume AS (
+  SELECT city, band, count(*) AS n, sum(variable_cm) AS before_store
+  FROM sales GROUP BY city, band
+), costs AS (
+  SELECT city, 'Night' AS band, sum(fixed_cost) AS expense
+  FROM 'data/processed/nights.parquet' GROUP BY city
+)
+SELECT city, band, coalesce(n,0) AS n,
+       coalesce(before_store,0) - coalesce(expense,0) AS cm
+FROM volume FULL JOIN costs USING (city, band);
+
+SELECT band, sum(n) AS deliveries, round(sum(cm)/nullif(sum(n),0),2) AS cm_per_order
+FROM city_cm GROUP BY band ORDER BY band;"
+Q07,"Lowest night contribution per delivery, INR","city=Hyderabad, deliveries=5,061, cm_per_order=-52.14",Rank unrounded city contribution per night delivery. Total loss answers a different question.,"-- Run from the project root in DuckDB after scripts/build.py.
+CREATE OR REPLACE TEMP VIEW sales AS
+SELECT * FROM 'data/processed/economics.parquet' WHERE since_launch;
+
+-- Rebuild contribution from pre-store amounts and the complete calendar.
+CREATE OR REPLACE TEMP VIEW city_cm AS
+WITH volume AS (
+  SELECT city, band, count(*) AS n, sum(variable_cm) AS before_store
+  FROM sales GROUP BY city, band
+), costs AS (
+  SELECT city, 'Night' AS band, sum(fixed_cost) AS expense
+  FROM 'data/processed/nights.parquet' GROUP BY city
+)
+SELECT city, band, coalesce(n,0) AS n,
+       coalesce(before_store,0) - coalesce(expense,0) AS cm
+FROM volume FULL JOIN costs USING (city, band);
+
+SELECT city, n AS deliveries, round(cm/n,2) AS cm_per_order
+FROM city_cm WHERE band='Night' AND n>0
+QUALIFY rank() OVER (ORDER BY cm/n)=1 ORDER BY city;"
+Q08,Repeat rate among night customers,"repeat_buyers=7,687, night_buyers=8,968, repeat_pct=85.72%",Count distinct buyers after grouping by customer. Two deliveries on the same night qualify.,"-- Run from the project root in DuckDB after scripts/build.py.
+CREATE OR REPLACE TEMP VIEW sales AS
+SELECT * FROM 'data/processed/economics.parquet' WHERE since_launch;
+
+-- Rebuild contribution from pre-store amounts and the complete calendar.
+CREATE OR REPLACE TEMP VIEW city_cm AS
+WITH volume AS (
+  SELECT city, band, count(*) AS n, sum(variable_cm) AS before_store
+  FROM sales GROUP BY city, band
+), costs AS (
+  SELECT city, 'Night' AS band, sum(fixed_cost) AS expense
+  FROM 'data/processed/nights.parquet' GROUP BY city
+)
+SELECT city, band, coalesce(n,0) AS n,
+       coalesce(before_store,0) - coalesce(expense,0) AS cm
+FROM volume FULL JOIN costs USING (city, band);
+
+WITH buyers AS (
+  SELECT customer_id, count(*) AS orders
+  FROM sales WHERE band='Night' GROUP BY customer_id
+)
+SELECT countif(orders>=2) AS repeat_buyers, count(*) AS night_buyers,
+       round(100.0*countif(orders>=2)/count(*),2) AS repeat_pct
+FROM buyers;"
+Q09,Refunded GMV as a share of gross GMV,"band=Day, refunded=1,503,782.75, gross=83,063,651.18, refund_pct=1.81% / band=Night, refunded=378,998.28, gross=13,940,154.26, refund_pct=2.72%",Divide total refunded rupees by gross GMV. Counting refunded orders would measure frequency.,"-- Run from the project root in DuckDB after scripts/build.py.
+CREATE OR REPLACE TEMP VIEW sales AS
+SELECT * FROM 'data/processed/economics.parquet' WHERE since_launch;
+
+-- Rebuild contribution from pre-store amounts and the complete calendar.
+CREATE OR REPLACE TEMP VIEW city_cm AS
+WITH volume AS (
+  SELECT city, band, count(*) AS n, sum(variable_cm) AS before_store
+  FROM sales GROUP BY city, band
+), costs AS (
+  SELECT city, 'Night' AS band, sum(fixed_cost) AS expense
+  FROM 'data/processed/nights.parquet' GROUP BY city
+)
+SELECT city, band, coalesce(n,0) AS n,
+       coalesce(before_store,0) - coalesce(expense,0) AS cm
+FROM volume FULL JOIN costs USING (city, band);
+
+SELECT band, sum(refund_amount) AS refunded, sum(gmv) AS gross,
+       round(100.0*sum(refund_amount)/sum(gmv),2) AS refund_pct
+FROM sales GROUP BY band ORDER BY band;"
+Q10,Extra event copies removed before any filtering,"duplicates=3,702",The audit verified normalized copies agree. Keep the refund suffix so a legitimate refund remains a distinct event.,"SELECT count(*)-count(DISTINCT order_id) AS duplicates
+FROM read_csv('data/raw/orders.csv', all_varchar=true);"
+Q11,Raw UTC timestamps including duplicates and tests,"utc_rows=102,224",Count raw Z suffixes before deduplication or exclusions. The source-system check independently agrees.,"SELECT countif(ends_with(created_at,'Z')) AS utc_rows
+FROM read_csv('data/raw/orders.csv', all_varchar=true);"
+Q12,Night orders per assigned customer and relative lift,"experiment_group=control, assigned=20,902, zero_orders=16,476, night_orders=13,589, orders_per_user=0.650129, lift_pct=baseline / experiment_group=free_delivery, assigned=21,098, zero_orders=16,556, night_orders=15,754, orders_per_user=0.746706, lift_pct=14.85%",Start with all assigned users and count matched order IDs. Keeping the night filter in the join preserves zeros. Lift uses unrounded group means relative to control. Statistical inference belongs to Phase 4.,"-- Run from the project root in DuckDB after scripts/build.py.
+CREATE OR REPLACE TEMP VIEW sales AS
+SELECT * FROM 'data/processed/economics.parquet' WHERE since_launch;
+
+-- Rebuild contribution from pre-store amounts and the complete calendar.
+CREATE OR REPLACE TEMP VIEW city_cm AS
+WITH volume AS (
+  SELECT city, band, count(*) AS n, sum(variable_cm) AS before_store
+  FROM sales GROUP BY city, band
+), costs AS (
+  SELECT city, 'Night' AS band, sum(fixed_cost) AS expense
+  FROM 'data/processed/nights.parquet' GROUP BY city
+)
+SELECT city, band, coalesce(n,0) AS n,
+       coalesce(before_store,0) - coalesce(expense,0) AS cm
+FROM volume FULL JOIN costs USING (city, band);
+
+WITH users AS (
+  SELECT a.experiment_group, a.customer_id, count(s.order_id) AS orders
+  FROM 'data/raw/experiment_assignment.csv' a
+  LEFT JOIN sales s ON a.customer_id=s.customer_id AND s.band='Night'
+  GROUP BY a.experiment_group, a.customer_id
+), arms AS (
+  SELECT experiment_group, count(*) AS assigned, countif(orders=0) AS zero_orders,
+         sum(orders) AS night_orders, avg(orders) AS rate
+  FROM users GROUP BY experiment_group
+)
+SELECT experiment_group, assigned, zero_orders, night_orders,
+       round(rate,6) AS orders_per_user,
+       CASE WHEN experiment_group='free_delivery' THEN
+         round(100*(rate/nullif(max(rate) FILTER (WHERE experiment_group='control') OVER (),0)-1),2)
+       END AS lift_pct
+FROM arms ORDER BY experiment_group;"
