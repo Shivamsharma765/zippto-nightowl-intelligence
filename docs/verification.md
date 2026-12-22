@@ -1,0 +1,15 @@
+# AI assistance and verification | Phase 1
+
+Codex inspected the supplied files, wrote and executed Python and DuckDB SQL, interpreted the profiles and drafted the audit. No human review is claimed. The developer should be able to reproduce the counts and explain the refund decision before submission.
+
+## Actual errors and corrections
+
+- The initial Python command targeted a Windows app alias. The py launcher also reported no installed interpreter. A portable Python runtime and checksum-verified DuckDB wheel were used outside the repository. The README assumes a working interpreter.
+- The first audit SQL used an ambiguous city column after joining stores and orders. DuckDB rejected it. Qualifying o.city in the ranking expression fixed the error. The successful rerun produced the complete flow.
+- Whole-row distinct was tested as a candidate diagnostic. It missed 2,569 copies. Comparing normalized payloads by event ID showed why it would be unsafe as a cleaning rule. This was a rejected approach, not a submitted result.
+
+## How to challenge the output
+
+Run tests/test_audit.py after the audit. Python's CSV reader independently counts keys, Z suffixes and non-test deliveries without SQL. A named Asia/Kolkata time-zone conversion checks the fixed offset. Additional tests check the snapshot, nulls, copy consistency, row conservation, joins, calendar and review list. Snapshot assertions detect drift, but cannot prove business intent. The fee checks describe observed consistency only. No randomization or treatment-effect claim has been made.
+
+For a manual check, pick a repeated ID in the private ledger and compare both IST times and canonical cities. Then pick a refund in the private review list, find its parent, and compare the refund with both gross and discounted GMV. Record any human findings separately when performed.

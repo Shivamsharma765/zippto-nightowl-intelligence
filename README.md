@@ -1,0 +1,20 @@
+# Zippto Night Owl | Phase 1
+
+Start with the [quality audit and walkthrough](docs/audit.md). The [column catalogue](reports/schema.csv) lists types, null counts, distinct values and ranges. [Inventory](reports/inventory.csv) records source hashes, byte sizes and counts by first-column key. The [AI log](docs/verification.md) records checks and corrections.
+
+## Reproduce from the repository root
+
+Use Python 3.13 (tested on 3.13.9) and the pinned DuckDB wheel. On Windows use py instead of python if needed.
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/audit.py "C:\path\to\1797833337810-zippto_night_owl_v1.1.zip"
+python tests/test_audit.py
+```
+
+With data/raw already populated, omit the ZIP argument. Supplying the archive verifies existing files byte for byte and creates only missing files. Use the supplied flat v1.1 archive. A mismatch stops extraction. Run both commands after changes. The tests intentionally pin this snapshot. Investigate failures before refreshing baselines.
+
+- [Source archive](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip) was supplied locally. The separately downloaded [questions](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797841249760-zippto_12_questions.txt) matched questions.md by SHA-256.
+- scripts/audit.py scans all rows and runs scripts/checks.sql in memory. reports/ contains aggregates. The schema catalogue uses text order for created_at because it preserves original timestamp syntax.
+- data/private/ledger.parquet records one decision per input occurrence with raw and normalized times and cities. The pair order_id and rn identifies a copy within this run. Identical copies are interchangeable. data/private/review.csv lists refunds exceeding discounted goods value. Both are regenerated locally.
+- No redistribution grant appears in the nine files or external question sheet. The linked repository was empty. Keep data/, archives and private extracts out of Git pending explicit permission. Review aggregate publication against competition terms before sharing. No remote changes made.
