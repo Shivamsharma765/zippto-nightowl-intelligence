@@ -18,3 +18,7 @@ With data/raw already populated, omit the ZIP argument. Supplying the archive ve
 - scripts/audit.py scans all rows and runs scripts/checks.sql in memory. reports/ contains aggregates. The schema catalogue uses text order for created_at because it preserves original timestamp syntax.
 - data/private/ledger.parquet records one decision per input occurrence with raw and normalized times and cities. The pair order_id and rn identifies a copy within this run. Identical copies are interchangeable. data/private/review.csv lists refunds exceeding discounted goods value. Both are regenerated locally.
 - No redistribution grant appears in the nine files or external question sheet. The linked repository was empty. Keep data/, archives and private extracts out of Git pending explicit permission. Review aggregate publication against competition terms before sharing. No remote changes made.
+
+## Phase 2
+
+Read the [unit economics walkthrough](docs/economics.md). After installing requirements, run python scripts/build.py with the ZIP path or existing data/raw. This includes Phase 1 and writes validated local Parquet files to data/processed. Summary and unit_bridge in reports cover the launch period. Use python tests/test_economics.py to verify them again.

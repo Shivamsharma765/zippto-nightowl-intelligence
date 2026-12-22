@@ -13,3 +13,7 @@ Codex inspected the supplied files, wrote and executed Python and DuckDB SQL, in
 Run tests/test_audit.py after the audit. Python's CSV reader independently counts keys, Z suffixes and non-test deliveries without SQL. A named Asia/Kolkata time-zone conversion checks the fixed offset. Additional tests check the snapshot, nulls, copy consistency, row conservation, joins, calendar and review list. Snapshot assertions detect drift, but cannot prove business intent. The fee checks describe observed consistency only. No randomization or treatment-effect claim has been made.
 
 For a manual check, pick a repeated ID in the private ledger and compare both IST times and canonical cities. Then pick a refund in the private review list, find its parent, and compare the refund with both gross and discounted GMV. Record any human findings separately when performed.
+
+## Phase 2 verification
+
+Codex authored the transformation, model choices, SQL walkthrough and tests. The explicit cost-sheet benchmark is an interpretation. A second implementation using Python CSV, first-seen IDs and Decimal independently recomputed the financial totals for each city and band from raw inputs. All matched DuckDB. This checks arithmetic, not the business choice of refund liability. Five Phase 2 tests passed, including one synthetic idle store-night confined to a separate in-memory database. A tool timeout interrupted creation of the test file. Its absence was verified, it was recreated and the complete build was rerun. No manual sign-off is claimed.
