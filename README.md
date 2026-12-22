@@ -34,3 +34,7 @@ Read the [free delivery experiment walkthrough](docs/experiment.md). Install the
 ## Phase 5
 
 [Open Night Owl](https://zippto-night-owl-765.noisybrass256.chatgpt.site/) or read the [dashboard walkthrough](docs/dashboard.md). The portable app in dashboard/app.py needs only dashboard/requirements.txt. Rebuild from the validated local dataset using scripts/package_dashboard.py.
+
+## Phase 6
+
+[One-page CFO memo](reports/Zippto_CFO_memo.pdf) and [recommendation walkthrough](docs/cfo_walkthrough.md). Regenerate with scripts/cfo.py after building the economics and experiment reports. The walkthrough lists PDF dependencies.

@@ -29,3 +29,7 @@ Codex selected the customer-level tests, wrote the SQL and analysis, and inspect
 ## Phase 5 verification
 
 Codex generated the aggregate packaging SQL, Streamlit interface, tests and browser hosting page. The initial test selected a widget by position and selected the ranking control instead of refund treatment. The corrected test selects by label. AppTest passed. The public browser check showed the expected night total and the switch to daytime worked. A narrow browser panel clipped metrics in the initial layout, prompting responsive changes. The local preview did not respond, so the browser check used the deployed page. No human sign-off is claimed.
+
+## Phase 6 verification
+
+Codex drafted the decision memo, calculated store-level break-even thresholds and checked aggregate store results against Phase 2. The initial query used an invalid cost alias in DuckDB. Renaming it to expense resolved the parser error. The final PDF was checked for one page, key figures and visual layout. The four-week pilot, store tests and approval criteria are recommendations. No operational savings were observed or booked.
