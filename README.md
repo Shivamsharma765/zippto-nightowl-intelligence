@@ -26,3 +26,7 @@ Read the [unit economics walkthrough](docs/economics.md). After installing requi
 ## Phase 3
 
 After the Phase 2 build, run python scripts/answers.py from the repository root. It executes [12 DuckDB queries](scripts/answers.sql), checks all results against [independent raw CSV calculations](tests/verify_answers.py), then creates the [walkthrough](reports/answers.md) and [answer table with standalone queries](reports/answers.csv). Q12 reports descriptive lift only.
+
+## Phase 4
+
+Read the [free delivery experiment walkthrough](docs/experiment.md). Install the updated requirements, run the Phase 2 build, then run python scripts/experiment.py and python tests/test_experiment.py from the repository root. Aggregate results are in reports/experiment. No assignment-level outputs are published.

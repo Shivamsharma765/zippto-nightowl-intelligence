@@ -21,3 +21,7 @@ Codex authored the transformation, model choices, SQL walkthrough and tests. The
 ## Phase 3 verification
 
 Codex wrote the SQL and a separate Python raw CSV calculation. All 12 results matched, including numerator and denominator checks. The SQL uses Z suffixes for Q11 while Python counts legacy_pos. SQL Q06 subtracts the full calendar from pre-store contribution while Python uses enabled stores times 56 nights times INR 2,300. Q12 counts joined order IDs in SQL and uses assigned customer IDs with a Python Counter independently. Both retain 33,032 non-buyers. These implementations share the agreed business assumptions. The comparison does not validate random assignment or establish causality.
+
+## Phase 4 verification
+
+Codex selected the customer-level tests, wrote the SQL and analysis, and inspected weekly counts before choosing the exploratory early/late split. The first run produced 14.32% lift despite matching order totals. COUNTIF on unmatched left-join rows returned nulls, and masked-array averages omitted customers. The corrected SQL explicitly fills zero counts. Python rejects masked values, checks the Q12 denominator and reconciles weekly totals. A first placement of the new guard called a function before definition and was replaced with a direct mean calculation. The corrected run gives 14.85%. Independent raw CSV tests reproduced zero counts, weekly orders, Welch intervals, p-values and the contribution reconciliation. The baseline imbalance and undocumented allocation process remain limitations.
