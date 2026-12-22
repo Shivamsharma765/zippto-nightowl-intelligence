@@ -25,3 +25,7 @@ Codex wrote the SQL and a separate Python raw CSV calculation. All 12 results ma
 ## Phase 4 verification
 
 Codex selected the customer-level tests, wrote the SQL and analysis, and inspected weekly counts before choosing the exploratory early/late split. The first run produced 14.32% lift despite matching order totals. COUNTIF on unmatched left-join rows returned nulls, and masked-array averages omitted customers. The corrected SQL explicitly fills zero counts. Python rejects masked values, checks the Q12 denominator and reconciles weekly totals. A first placement of the new guard called a function before definition and was replaced with a direct mean calculation. The corrected run gives 14.85%. Independent raw CSV tests reproduced zero counts, weekly orders, Welch intervals, p-values and the contribution reconciliation. The baseline imbalance and undocumented allocation process remain limitations.
+
+## Phase 5 verification
+
+Codex generated the aggregate packaging SQL, Streamlit interface, tests and browser hosting page. The initial test selected a widget by position and selected the ranking control instead of refund treatment. The corrected test selects by label. AppTest passed. The public browser check showed the expected night total and the switch to daytime worked. A narrow browser panel clipped metrics in the initial layout, prompting responsive changes. The local preview did not respond, so the browser check used the deployed page. No human sign-off is claimed.
