@@ -1,0 +1,6 @@
+status,is_test,raw_rows,extra,retained_keys,utc_rows,null_minutes
+CANCELLED,False,8762,101,8661,2634,8762
+CANCELLED,True,31,1,30,10,31
+DELIVERED,False,320442,3461,316981,96340,0
+DELIVERED,True,886,16,870,244,0
+REFUNDED,False,10128,123,10005,2996,10128

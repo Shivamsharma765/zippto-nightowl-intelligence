@@ -54,6 +54,14 @@ if [cost[k] for k in ('gross_margin_on_goods','packaging_cost_per_order','night_
 for stmt in Path('scripts/checks.sql').read_text().split(';'):
     if stmt.strip():
         sql(stmt)
-for name in ['flags','cities','flow','refund_checks','coverage','integrity','exceptions']:
+for name in ['anomalies','timing','flags','cities','flow','refund_checks','coverage','integrity','exceptions']:
     r=sql('from '+name+' order by all')
     save(name,[r.columns,*r.fetchall()])
+
+# Keep record-level decisions private. rn identifies a copy, not the file line.
+Path('data/private').mkdir(exist_ok=True)
+sql("copy (from ledger order by order_id,rn) to 'data/private/ledger.parquet' (format parquet)")
+sql("""copy (select r.order_id,d.order_id parent_id,d.gmv,d.discount,-r.gmv refund
+ from x r join d on r.order_id=d.order_id||'-R'
+ where r.rn=1 and -r.gmv>d.gmv-d.discount order by r.order_id)
+ to 'data/private/review.csv' (header)""")
