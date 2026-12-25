@@ -33,3 +33,7 @@ Codex generated the aggregate packaging SQL, Streamlit interface, tests and brow
 ## Phase 6 verification
 
 Codex drafted the decision memo, calculated store-level break-even thresholds and checked aggregate store results against Phase 2. The initial query used an invalid cost alias in DuckDB. Renaming it to expense resolved the parser error. The final PDF was checked for one page, key figures and visual layout. The four-week pilot, store tests and approval criteria are recommendations. No operational savings were observed or booked.
+
+## Phase 7 verification
+
+The initial isolated rebuild session ended without a saved evidence file. The next run completed from the supplied ZIP. See [recorded output](../reports/m7_evidence.txt) and the [AI disclosure](AI_USAGE.md). No claim of personal review has been added.

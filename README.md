@@ -1,4 +1,4 @@
-# Zippto Night Owl | Phase 1
+# Zippto Night Owl | Analysis and decision memo
 
 Start with the [quality audit and walkthrough](docs/audit.md). The [column catalogue](reports/schema.csv) lists types, null counts, distinct values and ranges. [Inventory](reports/inventory.csv) records source hashes, byte sizes and counts by first-column key. The [AI log](docs/verification.md) records checks and corrections.
 
@@ -17,7 +17,7 @@ With data/raw already populated, omit the ZIP argument. Supplying the archive ve
 - [Source archive](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip) was supplied locally. The separately downloaded [questions](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797841249760-zippto_12_questions.txt) matched questions.md by SHA-256.
 - scripts/audit.py scans all rows and runs scripts/checks.sql in memory. reports/ contains aggregates. The schema catalogue uses text order for created_at because it preserves original timestamp syntax.
 - data/private/ledger.parquet records one decision per input occurrence with raw and normalized times and cities. The pair order_id and rn identifies a copy within this run. Identical copies are interchangeable. data/private/review.csv lists refunds exceeding discounted goods value. Both are regenerated locally.
-- No redistribution grant appears in the nine files or external question sheet. The linked repository was empty. Keep data/, archives and private extracts out of Git pending explicit permission. Review aggregate publication against competition terms before sharing. No remote changes made.
+- No redistribution grant appears in the nine files or external question sheet. The linked repository was empty. Keep data/, archives and private extracts out of Git pending explicit permission. Review aggregate publication against competition terms before sharing. The dashboard was published separately via Sites. The GitHub write was rejected.
 
 ## Phase 2
 
@@ -38,3 +38,8 @@ Read the [free delivery experiment walkthrough](docs/experiment.md). Install the
 ## Phase 6
 
 [One-page CFO memo](reports/Zippto_CFO_memo.pdf) and [recommendation walkthrough](docs/cfo_walkthrough.md). Regenerate with scripts/cfo.py after building the economics and experiment reports. The walkthrough lists PDF dependencies.
+
+
+## Phase 7
+
+Read the [AI disclosure and error analysis](docs/AI_USAGE.md), [development history](docs/development_history.md), [verification evidence](reports/m7_evidence.txt) and [36 walkthrough questions](docs/walkthrough.md). The quick demo runs with python tests/replay_denominator.py after Phase 2. See the disclosure for the full isolated rebuild.

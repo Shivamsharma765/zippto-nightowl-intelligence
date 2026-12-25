@@ -1,0 +1,96 @@
+Zippto Night Owl | M7 verification
+2026-12-25T10:59:03.153447+00:00
+Source HEAD before run 875770b674f3ea524e1f983c04b93e3ebcbde3c8
+Python 3.13.9 on Windows
+duckdb==1.4.3 numpy==2.2.6 scipy==1.15.3 pandas==2.3.3 streamlit==1.51.0 plotly==6.4.0 reportlab==5.2.0 pypdf==7.4.2
+Archive SHA256 51695f151f550dbf3268389acac242c2fae7973002977125c353b34df342946e
+Existing raw files match all nine ZIP members byte for byte.
+
+PASS scripts/build.py
+Ran 6 tests in 1.947s
+OK
+test_costs (__main__.Validation.test_costs) ... ok
+test_idle (__main__.Validation.test_idle) ... ok
+test_population (__main__.Validation.test_population) ... ok
+test_raw_csv_reconciliation (__main__.Validation.test_raw_csv_reconciliation) ... ok
+test_refunds (__main__.Validation.test_refunds) ... ok
+Ran 5 tests in 5.035s
+OK
+Validated Phase 2 files published locally.
+
+PASS scripts/answers.py
+All 12 questions matched the independent raw CSV calculation.
+
+PASS scripts/experiment.py
+Assignment, fee, weekly, Q12 and contribution checks passed.
+
+PASS tests/test_experiment.py
+Ran 4 tests in 2.019s
+OK
+
+PASS tests/replay_denominator.py
+Arm | assigned | non-null | omitted | all zero-night | orders | flawed mean | fixed mean
+control | 20902 | 20026 | 876 | 16476 | 13589 | 0.67856786 | 0.65012917
+free_delivery | 21098 | 20308 | 790 | 16556 | 15754 | 0.77575340 | 0.74670585
+Flawed lift = 14.322154%
+Fixed lift = 14.854998%
+
+PASS scripts/package_dashboard.py
+13692 352 128
+
+PASS tests/test_dashboard.py
+Dashboard smoke checks passed
+
+PASS scripts/cfo.py
+
+Rebuilt outputs compared with workspace | SHA256 of rebuilt content
+MATCH dashboard/app.py | text, normalized newlines/BOM | 54a83ba4db746eeb3c5fbe3a8bebc863123a997b35472fe7db08c03db1c68d36
+MATCH reports/anomalies.csv | text, normalized newlines/BOM | 3ef5a1f353fad8215f5b75b27ab62c5aa0047d79a470f34e980c0033d77b497f
+MATCH reports/answers.csv | text, normalized newlines/BOM | 2d543eb5539597905f4c8b5f2a4ed49ac674efd5e8b567633091d2de0b6f1574
+MATCH reports/answers.md | text, normalized newlines/BOM | d19ba4325a455584d4443c554879182da32c4cbbb2683918df6982a00eb9e03b
+MATCH reports/cities.csv | text, normalized newlines/BOM | 3fcb6e896766e1d93b337c75a0aca288f2f83d2b04686041ada921527238a428
+MATCH reports/coverage.csv | text, normalized newlines/BOM | ce644df93aa62cffa82adf7c33662762257a908c8e584a69b4a6346206e5ab3a
+MATCH reports/exceptions.csv | text, normalized newlines/BOM | 74446e02cf9d9383364c3df188bbc0022968ff65d1f9e2d5137a54d0c9084724
+MATCH reports/experiment/adjusted.csv | text, normalized newlines/BOM | 72b453005c69931103832173b1ab2b3e36e94d46bd5b554208632551713dd798
+MATCH reports/experiment/arms.csv | text, normalized newlines/BOM | efe7c51b8f10e586115e1d43c2795acc898438b351f27c82e2a9cc39cba60ec3
+MATCH reports/experiment/assignment.csv | text, normalized newlines/BOM | 209294e64247c1b5a56d825cef6e7f9be62dc2b157bee2aa8c44f77c3dae2cc9
+MATCH reports/experiment/balance.csv | text, normalized newlines/BOM | 22cce357a953cedda60793c144a26dee3765af0cce0534272742c453fe1418a0
+MATCH reports/experiment/bootstrap.csv | text, normalized newlines/BOM | f3ca15d9cdeaa56afad13ea71aa15d0d6f1c0667f87a28f3d347e3bec586ef18
+MATCH reports/experiment/effects.csv | text, normalized newlines/BOM | f32cb8212e443caae57a3ddc912b80bcf071902eda641d1d3b4c6505523f507c
+MATCH reports/experiment/lift.csv | text, normalized newlines/BOM | 4188ff1bb334a9a0e50656c7de67db94e03da63db1ec068e79e5e3931a677e8d
+MATCH reports/experiment/scaled.csv | text, normalized newlines/BOM | ef824b403c7c9d775d3958e2fd8a5235ee308444f36b078bf316656631c036d2
+MATCH reports/experiment/weekly.csv | text, normalized newlines/BOM | 9479754eceeac8e5b54872d73bead529911a8e5aabdae3977998e60d11525000
+MATCH reports/flags.csv | text, normalized newlines/BOM | 73a770949faadfbf27fad3051c5ac09225457487d4872ae0f3a2c9dbd127c7cf
+MATCH reports/flow.csv | text, normalized newlines/BOM | 25ab534764cd736d30bfe7aa48e7e8b556edaf6f760d2e6fe3856bb3f8262bf8
+MATCH reports/integrity.csv | text, normalized newlines/BOM | eb97f953dfe09028cb1920f30d854c0bf59c0fae63ad74680bdb5a2ab58f7875
+MATCH reports/inventory.csv | text, normalized newlines/BOM | dc7f6e7d77924ce6f1419d1598f9331b0c5cbad316de31a9e238853d6d8e4241
+MATCH reports/refund_checks.csv | text, normalized newlines/BOM | e7513d67d64e62efc8865ac3a2ae93b52475d28e7e9adcf1455d36bcb9b5286e
+MATCH reports/schema.csv | text, normalized newlines/BOM | 07195de0cff406940959ed12fe853ecf22ea3c61e3e69bf0d684638dd7ff981a
+MATCH reports/summary.csv | text, normalized newlines/BOM | 25903138935d8405fc761cf4b3183a997ad998082fd971e6f69fc78d227a9c4d
+MATCH reports/timing.csv | text, normalized newlines/BOM | 512faee7b2cbc5b38b272a6ac218e5b6213778e30e49b8fe9a367826bbc31ec1
+MATCH reports/unit_bridge.csv | text, normalized newlines/BOM | ca497f54e615074f2b662f4cca39e15c097015d9bf4189c3f7cc3e351d9e45c4
+MATCH reports/Zippto_CFO_memo.pdf | one-page text | 4498e519e0183bfe688552c1f247a7a12a4e14edd5a719c838e9ef2924685557
+INPUT scripts/answers.py 09f5f15594af1f01f1dc3719210f03d70fa709daa76ea9bde6c5a110bacabf1e
+INPUT scripts/answers.sql 937db0970a5afdb625a2352e4bd088045e2ec0dcaf4690c62686d61b42fa77cb
+INPUT scripts/audit.py dd97dd995583284e28b0a710656a9e1f04f0fc707adf02d140d4b6a7db2e91e0
+INPUT scripts/build.py 4b76b158290f5ab8e8c3d695ecef711c271c86f9c66cfe31378e703854a31839
+INPUT scripts/cfo.py d479603f9643c133fe6fc42f841f193b2d529d904d22942f0f1674ae5ab7073e
+INPUT scripts/checks.sql 8c7b84735838cadfe5b95751191d44938f4654c0e05b317a4a76f7d546efe381
+INPUT scripts/economics.sql dfbf4a00e9b55ec0bff04459e715f606532ace21f37ff943a40f85795784fe92
+INPUT scripts/experiment.py f8f18ded3a48fe203a697d31288cb03c4d00cbaab7647424233813c73e7d0eb9
+INPUT scripts/experiment.sql 0f68d963b1f90304c8ea9fa5445ab0da92c96a6734490fd823344c063c5b1605
+INPUT scripts/package_dashboard.py 9a01870821e2be8e76a98be342c808ebb431263d66cd966779b7757120adb1e8
+INPUT scripts/verify_release.py 353a9d527e6caefbf1ef2bebcd8fb1a76e511862b9d52014d1ef1201585cfe8d
+INPUT scripts/walkthrough.sql 28cabfcd4fdf9dd30f419587f5e14ea041f407947924f4c7b39f3ba080eee8b7
+INPUT tests/replay_denominator.py 0826e686f9f76074be39d26b956a2181036993b13f8a43cf725b98be68a169ab
+INPUT tests/test_audit.py 9d071286996220993e32bc94a328d3bb9676d2968fbf99cbbcfd9857470df129
+INPUT tests/test_dashboard.py c4d2c7b33a9ac9a38ca585fca38bd3c0c1e6fbb13679ddf14e763fff06bb0dd5
+INPUT tests/test_economics.py 6419047a0f14296acd5fb8152e819504d377f26e0d32e43d7692c1f573cd0ef9
+INPUT tests/test_experiment.py 8e5abeea1b7e29d75c0475d1197f580713070c77a97b568ac3dcef1b3ce610ce
+INPUT tests/v11.csv dc7f6e7d77924ce6f1419d1598f9331b0c5cbad316de31a9e238853d6d8e4241
+INPUT tests/verify_answers.py a239d98f463914a4bbf20e9163bdd4fc388ec57f6986fa0cde42470b82ffb328
+INPUT dashboard/app.py 54a83ba4db746eeb3c5fbe3a8bebc863123a997b35472fe7db08c03db1c68d36
+INPUT dashboard/app.py.in f79987f703d2a5d7b569d5b28ebc4bdeee42d2a2e9deb02702d3a03b3f4f66b1
+INPUT dashboard/index.html 750fa8ee5c7458daea2ed198d655528363d6beba8098cc1e67eeb7ed2601bc41
+INPUT dashboard/requirements.txt bb7ea6ed70276c1b125d33da7ea64a94d17c41e5c7c33d4d88b7ce760c710567
+Tracked paths under data/ at run time = 0
