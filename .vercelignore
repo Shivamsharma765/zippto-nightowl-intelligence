@@ -1,0 +1,9 @@
+data/
+.env*
+.venv/
+reports/
+tests/
+scripts/
+docs/
+*.zip
+**/__pycache__/

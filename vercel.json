@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo Static dashboard",
+  "buildCommand": "mkdir -p dist && cp dashboard/index.html dist/index.html && cp dashboard/release.py dist/app.py",
+  "outputDirectory": "dist"
+}
