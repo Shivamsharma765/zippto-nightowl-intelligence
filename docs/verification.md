@@ -45,3 +45,7 @@ Codex built the cohort analysis, sensitivity checks, offline report and tests. A
 ## Phase 9 verification
 
 Codex selected candidate models after viewing the history. A scratch comparison attempted to pad integer arrays with NaN and failed. It was corrected to use floats. Production code iterates only over available horizons. Five tests reconstructed weekly demand and costs from raw CSV, checked 70 predictions, verified interval calculations and reconciled city totals. The offline calculator was exercised with Node using mock form fields at baseline, break-even and reset. No live visual browser check was performed for this report. Only two overlapping four-week backtests are available. Phase 7 evidence predates this bonus.
+
+## Phase 10 verification
+
+Codex built a local TF-IDF nearest-example assistant with deterministic arithmetic, prevalidated SQL lookups and fixed analysis summaries. Early paraphrase checks declined supported wording such as total net GMV. An unqualified total-profit prompt initially defaulted to night because the band default ran before the total branch. The corrected branch calculates all-hours contribution and both bands. The regression test checks ₹13,398,800.33. Seven test methods passed, including 384 slice/measure comparisons and 30 rejection cases. The examples are synthetic prompts and real local answers. The automated tests are distinct from human review or a held-out evaluation. No public deployment of this edition occurred.

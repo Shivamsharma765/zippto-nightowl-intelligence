@@ -51,3 +51,7 @@ Read the [AI disclosure and error analysis](docs/AI_USAGE.md), [development hist
 ## Phase 9 | Four-week forecast
 
 [Walkthrough and backtests](docs/forecast.md) ? [Offline report](reports/forecast/forecast.html) ? [Forecast table](reports/forecast/outlook.csv). After Phase 2 run python scripts/forecast.py, python tests/test_forecast.py and python scripts/forecast_report.py.
+
+## Phase 10 | Ask the data
+
+[Chat walkthrough](docs/chat.md) · [Example replies](reports/chat_examples.md) · [Portable browser edition](dashboard/Ask_Zippto.html). Run python -m streamlit run dashboard/chat_app.py with dashboard/requirements.txt installed. This is the local chatbot release. The public dashboard still uses the earlier build.
