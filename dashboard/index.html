@@ -1,18 +1,26 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zippto · Night Owl</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css">
-<style>body{margin:0}#intro{font:17px/1.6 system-ui;background:#10273e;color:white;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}#intro section{max-width:640px}#intro small,#intro a{color:#7ce4d1}#intro h1{font-size:clamp(28px,5vw,50px);line-height:1.12;margin:20px 0}#intro progress{accent-color:#7ce4d1;width:100%}#root{height:100vh}</style></head>
+<link rel="preload" as="fetch" href="./app.py" crossorigin><title>Zippto · Night Owl</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css">
+<style>body{margin:0}#intro{font:17px/1.6 system-ui;background:#080808;color:white;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}#intro section{max-width:640px}#intro small,#intro a{color:#ff476a}#intro h1{font-size:clamp(28px,5vw,50px);line-height:1.12;margin:20px 0}#intro progress{accent-color:#ff1749;width:100%}#root{height:100vh}</style></head>
 <body><div id="root"></div><div id="intro" style="position:fixed;inset:0;z-index:10000"><section><small>ZIPPTO　 /　 NIGHT OWL</small>
 <h1>Night delivery lost ₹21.52 per order.</h1><p>Explore 173,726 deliveries across four cities, from 28 September to 22 November 2026.</p>
 <progress></progress><p id="status">Preparing Streamlit and Plotly in your browser. The first load downloads Python and can take a minute.</p>
-<a href="./app.py" download>Download Streamlit source</a></section></div>
+<a href="./">← Overview</a>　<a href="./app.py" download>Download Streamlit source</a></section></div>
 <script type="module">
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest('button,[role="tab"],[data-testid="stRadio"] label')
+ if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ const dot=document.createElement('i')
+ dot.style.cssText='position:fixed;z-index:999999;pointer-events:none;width:10px;height:10px;border-radius:50%;background:#ff1749;left:'+(e.clientX-5)+'px;top:'+(e.clientY-5)+'px'
+ document.body.append(dot)
+ dot.animate([{opacity:.36,transform:'scale(1)'},{opacity:0,transform:'scale(8)'}],390).finished.then(()=>dot.remove())
+})
 const intro=document.querySelector('#intro');
 const wait=setInterval(()=>{if(document.querySelector('.hero, [data-testid="stException"], [data-testid="stMetric"]')){intro.remove();clearInterval(wait)}},300);
 setTimeout(()=>{if(intro.isConnected){document.getElementById('status').innerHTML='Still waiting for browser dependencies. <a href="#" id="inspect">Show runtime status</a>';document.querySelector('#inspect').onclick=()=>intro.remove()}},45000)
 try{
 const {mount}=await import('https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js');
 const src=await (await fetch('./app.py')).text();
-await mount({requirements:['plotly==6.4.0'],entrypoint:'app.py',files:{'app.py':src},streamlitConfig:{'theme.base':'light'}},document.getElementById('root'));
+await mount({requirements:['plotly==6.4.0'],entrypoint:'app.py',files:{'app.py':src},streamlitConfig:{'theme.base':'dark','theme.backgroundColor':'#080808','theme.secondaryBackgroundColor':'#171717','theme.primaryColor':'#ff1749','theme.textColor':'#f5f5f5'}},document.getElementById('root'));
 }catch(e){document.querySelector('#status').textContent='Unable to start the browser runtime. Check network access to jsDelivr and PyPI, then reload. '+e.message}
 </script></body></html>

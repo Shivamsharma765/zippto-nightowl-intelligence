@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+const read=p=>readFileSync(p,'utf8')
+const [header,...lines]=read('reports/summary.csv').trim().split(/\r?\n/)
+const fields=header.split(',')
+const rows=lines.map(line=>{
+  const values=line.split(',')
+  if(values.length!==fields.length || values.slice(2).some(v=>!Number.isFinite(+v))) throw Error('Unexpected summary format')
+  return Object.fromEntries(fields.map((k,i)=>[k,i<2?values[i]:+values[i]]))
+})
+if(rows.length!==10 || new Set(rows.map(r=>r.market+r.band)).size!==10) throw Error('Missing city or period')
+mkdirSync('dist',{recursive:true})
+const emit=(name,content)=>writeFileSync('dist/'+name,content)
+emit('index.html',read('dashboard/overview.html').replace('__ROWS__',JSON.stringify(rows).replaceAll('<','\\u003c')))
+emit('explore.html',read('dashboard/index.html'))
+emit('app.py',read('dashboard/release.py'))

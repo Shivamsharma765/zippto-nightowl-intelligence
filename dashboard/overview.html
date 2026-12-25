@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Owl · Zippto</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#f7f6f5;font:15px/1.5 system-ui,sans-serif;--silver:#CDCBCA;--laser:#ff1749;--line:#2b2b2b;color-scheme:dark;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1210px;width:92%;margin:auto}
+header,footer,.row,.brand,.actions,.toggle,.filter{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:82px;border-bottom:1px solid var(--line)}.brand{font-size:20px;letter-spacing:-.7px;font-weight:720}.brand span{font-weight:400;color:var(--silver);border-left:1px solid #464646;padding-left:15px}
+a,button,select{font:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button,a{position:relative;overflow:hidden;transition:background .18s,transform .18s}button:active,a:active{transform:scale(.98)}
+a:hover,button:hover{background:#262626}button{border:0;background:none}
+a,select,.toggle{border-radius:10px;background:#151515;border:1px solid #353535;padding:10px 15px;font-weight:550;font-size:14px}
+a.primary{background:#e40036;color:white;border:0;padding:12px 19px}a.primary:hover{background:#ff1749}a.primary span{margin-left:12px}
+:focus-visible{outline:2px solid #ff567a;outline-offset:3px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:46px 0 40px}
+.art{position:absolute;right:0;top:50%;width:45%;transform:translateY(-50%);z-index:-1}
+small{letter-spacing:2px;font-size:11px;text-transform:uppercase;font-weight:700;color:var(--silver)}
+small:before{content:'';display:inline-block;width:7px;height:7px;margin:0 10px 1px 0;background:var(--laser);border-radius:50%;box-shadow:0 0 13px #ff1749}
+h1{font-size:clamp(42px,5.8vw,82px);line-height:1.07;letter-spacing:-.065em;margin:16px 0}h1 span{color:#ff365c}
+p{margin:0;color:#b7b5b5}.hero p{max-width:57%;font-size:16px}
+.filter{padding-bottom:18px}.toggle{padding:4px;gap:3px}.toggle button{padding:7px 20px;border-radius:7px;color:var(--silver)}.toggle [aria-pressed=true]{background:#CDCBCA;color:#080808}
+.kpis,.panels{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+article{background:linear-gradient(125deg,#171717,#101010);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,2vw,27px);min-width:0}
+strong{display:block;font-size:clamp(21px,2.3vw,34px);letter-spacing:-.045em;margin-top:8px;overflow-wrap:anywhere}
+.neg{color:#ff476a}.panels{grid-template-columns:1.2fr 1fr;margin:15px 0 32px}h2{font-size:20px;letter-spacing:-.6px;margin:0 0 4px}
+article p,footer{font-size:14px}.bars,.ledger{margin-top:18px}.bars button,.ledger div{height:45px;display:flex;align-items:center;width:100%;padding:0;gap:12px;font-size:14px}
+.bars button{border-radius:6px;text-align:left}.bars label{width:78px;cursor:pointer}.bars i{flex:1;background:#292929;border-radius:6px}.bars b{display:block;height:9px;border-radius:6px;background:linear-gradient(90deg,#880027,#ff1749);transition:width .4s ease}.bars output{width:72px;text-align:right}
+.bars [aria-pressed=true] label{font-weight:bold;text-decoration:underline;text-underline-offset:4px}.ledger div{justify-content:space-between;border-bottom:1px solid var(--line);color:var(--silver)}.ledger div:last-child{border:0;font-weight:bold;color:white}
+footer{border-top:1px solid var(--line);padding:24px 0 38px;color:#aaa}
+.wave{position:absolute;pointer-events:none;background:#ffffff50;border-radius:50%;animation:wave .52s ease-out forwards}
+@keyframes wave{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
+@keyframes enter{from{transform:translateY(6px);opacity:.4}}
+@keyframes pulse{50%{opacity:.45}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .35s ease-out}.orbit{animation:pulse 5s ease-in-out infinite}article{transition:border-color .25s}article:hover{border-color:#494949}}
+@media(max-width:850px){.kpis{grid-template-columns:1fr 1fr}.panels{grid-template-columns:1fr}.hero p{font-size:14px}.actions{gap:6px}strong{font-size:26px}}
+@media(max-width:620px){header{height:68px}.brand{gap:6px;font-size:17px}.brand span,.actions a:not(.primary){display:none}.hero{padding:30px 0 23px}.hero p{max-width:100%;font-size:13px}.art{width:58%;right:-16%;top:42%;opacity:.62}h1{font-size:clamp(32px,8.4vw,46px)}.kpis,.panels{gap:9px}.filter{gap:6px}.toggle button{padding:7px 11px}select{padding:10px;min-width:0}strong{font-size:clamp(17px,5vw,24px)}article p{font-size:12px}article{padding:14px}.row,footer{flex-wrap:wrap}.bars button{gap:6px}a.primary{padding:11px 13px}small{font-size:10px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><header><div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff1749" d="M1 5L20 13 39 5 35 25 20 37 5 25Z"/><path fill="#080808" d="M6 14L18 19 16 24 10 23ZM34 14L22 19 24 24 30 23Z"/></svg>Zippto <span>Night Owl</span></div>
+<nav class="actions"><a href="https://github.com/Shivamsharma765/zippto-nightowl-intelligence/blob/main/reports/Zippto_CFO_memo.pdf">CFO memo</a><a class="primary" href="./explore.html">Full dashboard <span>↗</span></a></nav></header>
+<main>
+<section class="hero">
+<svg viewBox="0 0 510 330" class="art" aria-hidden="true">
+<defs><radialGradient id="a"><stop stop-color="#ed003e" stop-opacity=".7"/><stop offset="1" stop-color="#ab0027" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" cx=".31" cy=".32" r=".7"><stop stop-color="#070707"/><stop offset=".78" stop-color="#121212"/><stop offset=".93" stop-color="#5f1926"/><stop offset="1" stop-color="#ff1749"/></radialGradient>
+<linearGradient id="c" x2="1" y2=".45"><stop stop-color="#fff"/><stop offset=".46" stop-color="#CDCBCA"/><stop offset=".74" stop-color="#191919"/><stop offset="1" stop-color="#ff1749"/></linearGradient></defs>
+<circle cx="260" cy="165" r="165" fill="url(#a)"/>
+<g transform="rotate(-18 260 165)" fill="none" stroke="url(#c)">
+<g class="orbit" opacity=".7"><ellipse cx="260" cy="165" rx="244" ry="65"/><ellipse cx="260" cy="165" rx="216" ry="54"/><ellipse cx="260" cy="165" rx="183" ry="43"/></g>
+<circle cx="260" cy="165" r="105" fill="url(#b)" stroke-width="2"/>
+<path d="M16 165a244 65 0 0 0 488 0M44 165a216 54 0 0 0 432 0M77 165a183 43 0 0 0 366 0" opacity=".86"/>
+<circle cx="103" cy="215" r="5" fill="#ff1749" stroke="none"/></g></svg>
+<small>Operating review · 28 Sep – 22 Nov 2026</small>
+<h1 id="heading">Night delivery<br><span>−₹21.52</span> per order</h1>
+<p id="summary"></p></section>
+<div class="filter"><div class="toggle" role="group" aria-label="Delivery window"><button aria-pressed="true">Night</button><button aria-pressed="false">Day</button></div>
+<select id="city" aria-label="City"></select></div>
+<section class="kpis" aria-live="polite"><article><p>Deliveries</p><strong></strong></article><article><p>Contribution</p><strong></strong></article><article><p>Average order</p><strong></strong></article><article><p>Store cost / order</p><strong></strong></article></section>
+<section class="panels"><article><h2>City comparison</h2><p id="caption"></p><div class="bars"></div></article>
+<article><h2>Inside one delivery</h2><p id="scope"></p><div class="ledger"></div></article></section>
+</main><footer>Zippto v1.1 · IST · Cost sheet basis<a href="https://github.com/Shivamsharma765/zippto-nightowl-intelligence">Methods &amp; evidence ↗</a></footer>
+<script>
+const rows=__ROWS__, $=q=>document.querySelector(q),city=$('#city'),bands=document.querySelectorAll('.toggle button')
+const money=n=>(n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})
+let band='Night'
+for(const name of new Set(rows.map(r=>r.market))) city.add(new Option(name==='All'?'All cities':name,name))
+for(const option of [...city.options].slice(1)){
+ const b=document.createElement('button')
+ b.innerHTML='<label></label><i><b></b></i><output></output>'
+ b.querySelector('label').textContent=option.value
+ b.onclick=()=>{city.value=option.value;render()}
+ $('.bars').append(b)
+}
+function render(){
+ const group=rows.filter(x=>x.band===band),r=group.find(x=>x.market===city.value),n=r.orders,night=band==='Night'
+ bands.forEach(b=>b.setAttribute('aria-pressed',b.textContent===band))
+ $('#heading').innerHTML=band+' delivery<br><span style="color:'+(night?'#ff365c':'#CDCBCA')+'">'+money(r.sheet_per_order)+'</span> per order'
+ $('#summary').textContent=night?'Each order earns '+money(r.before_store/n)+' before store costs. Keeping stores open costs '+money(r.store_cost/n)+' per order.':'Day orders cover rider and packaging costs. The cost sheet assigns overnight staffing costs to night deliveries only.'
+ const values=[n.toLocaleString('en-IN'),money(r.cm_sheet),money(r.gross_gmv/n),money(r.store_cost/n)]
+ document.querySelectorAll('strong').forEach((el,i)=>{el.textContent=values[i];el.classList.toggle('neg',i===1&&r.cm_sheet<0)})
+ $('#scope').textContent=city.selectedOptions[0].text+' · '+band+' · Per order'
+ $('#caption').textContent=(night?'Loss':'Contribution')+' per order · Select a city to inspect it'
+ const max=Math.max(...group.map(x=>Math.abs(x.sheet_per_order)))
+ document.querySelectorAll('.bars button').forEach(b=>{
+ const name=b.querySelector('label').textContent,v=group.find(x=>x.market===name).sheet_per_order
+ b.setAttribute('aria-pressed',name===r.market)
+ b.querySelector('b').style.width=Math.abs(v)/max*100+'%'
+ b.querySelector('b').style.backgroundColor=night?'#ff1749':'#CDCBCA'
+ b.querySelector('b').style.backgroundImage=night?'':'none'
+ b.querySelector('output').textContent=money(v)
+ })
+ $('.ledger').innerHTML=[['Revenue',r.revenue],['Rider & packaging',-r.rider-r.packaging],['Store allocation',-r.store_cost],['Contribution',r.cm_sheet]].map(([k,v])=>'<div>'+k+'<span class="'+(v<0?'neg':'')+'">'+money(v/n)+'</span></div>').join('')
+}
+bands.forEach(b=>b.onclick=()=>{band=b.textContent;render()})
+city.onchange=render
+render()
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest('button,a')
+ if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const box=el.getBoundingClientRect(),s=Math.hypot(box.width,box.height),wave=document.createElement('span')
+ wave.className='wave'
+ Object.assign(wave.style,{width:s*2+'px',height:s*2+'px',left:e.clientX-box.left-s+'px',top:e.clientY-box.top-s+'px'})
+ el.append(wave);wave.onanimationend=()=>wave.remove()
+})
+</script></body></html>

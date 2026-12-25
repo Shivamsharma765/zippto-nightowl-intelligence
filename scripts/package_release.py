@@ -35,5 +35,26 @@ if page=="Ask the data":''')]:
     assert body.count(old)==1
     body=body.replace(old,new)
 release=head+'\nbonus='+repr(bonus)+'\n'+(d/'bonus.py.in').read_text(encoding='utf-8-sig')+anchor+body
+# Keep the earlier standalone builds unchanged. Theme the integrated release.
+for old,new in {
+    '#142941':'#f6f5f5','#00796B':'#CDCBCA','#C34636':'#ff365c',
+    '#435BC4':'#ff849c','#E3E9F0':'#323232','#f2f5fa':'#101010',
+    '#30465e':'#CDCBCA','#dce4ee':'#303030','background:white':'background:#151515',
+    '#10273e':'linear-gradient(115deg,#171717 55%,#380812)','#72dfcb':'#ff5275',
+    '#d1e0ef':'#CDCBCA','#00796b':'#ff476a','paper_bgcolor="white",plot_bgcolor="white"':
+    'paper_bgcolor="#080808",plot_bgcolor="#080808"',
+    'hoverlabel=dict(bgcolor=ink':'hoverlabel=dict(bgcolor="#242424"',
+    'rgba(67,91,196,.14)':'rgba(255,23,73,.17)',
+    '</style>':"""
+[data-testid="stMetric"]{transition:border-color .2s}
+[data-testid="stMetric"]:hover{border-color:#ff1749}
+@media(max-width:640px){
+.block-container{padding:3.6rem 1rem 2rem}
+.hero{padding:18px}
+[data-testid="stHorizontalBlock"]>[data-testid="stColumn"]:has([data-testid="stMetric"]){flex-basis:140px!important}
+}
+</style>"""
+}.items():
+    release=release.replace(old,new)
 compile(release,'release.py','exec')
 (d/'release.py').write_text(release,encoding='utf8')
