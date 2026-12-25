@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Night Owl · Analytics</title>
+<style>
+__STYLE__
+body{--accent:#ff476a;--silver:#CDCBCA;background:#080808}
+main,header,footer{max-width:1440px;width:95%}header{height:72px}
+nav#tabs{display:flex;gap:6px;overflow:auto;padding:14px 0;scrollbar-width:thin}
+#tabs button{white-space:nowrap;flex:1;padding:11px;border-radius:10px;color:var(--silver);font-weight:550}
+#tabs [aria-pressed=true]{background:#2c0d15;color:white;box-shadow:inset 0 -2px #ff1749}
+#filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;align-items:end}
+label{display:grid;gap:5px;font-size:13px;color:#CDCBCA;min-width:0}
+#filters label{flex:1 1 125px}select,input,summary,button{min-height:42px}select{min-width:0;width:100%;padding:9px}
+input{background:#181818;border:1px solid #383838;border-radius:8px;color:white;font:inherit;padding:8px;min-width:0;accent-color:var(--laser)}
+#filters button,.ctl,summary{color:#eee;border-radius:8px;padding:9px 14px;font-size:14px;border:1px solid #343434;cursor:pointer}
+#filters button:hover,.ctl:hover,summary:hover{background:#2b2023}
+.intro{position:relative;overflow:hidden;background:linear-gradient(110deg,#141414 45%,#320810);padding:24px 28px;border-radius:18px;border:1px solid #342226;margin:0 0 14px}
+.intro:after{content:'';position:absolute;pointer-events:none;right:-70px;top:-70px;height:250px;width:250px;border:1px solid #ff174940;border-radius:50%;box-shadow:0 0 0 22px #ff174911,0 0 0 44px #ff17490d,0 0 0 66px #ff17490a}
+.intro h1{font-size:clamp(25px,3vw,42px);letter-spacing:-.04em;margin:12px 0;line-height:1.14}
+.intro p{color:#ddd;max-width:980px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));margin-bottom:14px}
+.kpis strong{font-size:clamp(22px,2.1vw,32px)}.kpis article{padding:18px 20px}
+.panels{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px}
+#view>article,details{margin-bottom:14px}h2{margin-bottom:8px}
+article p{margin:5px 0 12px}details>p{padding:6px 12px}
+.chart{position:relative;min-width:0}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:12px system-ui;fill:#CDCBCA}
+.chart .hit{fill:transparent;cursor:crosshair}
+.chart .hit:hover,.chart .hit:focus{fill:#ffffff09}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:13px}
+.legend button{margin-left:auto;font-size:13px;min-height:34px;padding:6px 10px}
+.readout{min-height:25px;font-size:13px;color:#eee}
+.scroller{overflow:auto;max-height:460px;margin:12px 0}
+table{font-size:13px;text-align:right;border-collapse:collapse;width:100%;white-space:nowrap}
+td,th{padding:11px 13px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#222;z-index:1;color:#ddd}
+th:first-child,td:first-child{text-align:left}
+td button,th button{padding:0;min-height:25px}td button{color:#ff8199}
+tbody tr:hover{background:#1f1f1f}
+.rank{display:grid;grid-template-columns:minmax(120px,190px) 1fr minmax(94px,125px);gap:12px;align-items:center;width:100%;text-align:left;font-size:13px}
+.rank span:last-child{text-align:right}.track{background:#282828;border-radius:6px}.track i{display:block;height:9px;border-radius:6px}
+.lineup{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}.lineup label{flex:1 1 140px}
+#chat{display:flex;gap:8px;position:sticky;bottom:0;background:#101010;padding:12px 0}#chat input{flex:1}
+#chat button{background:#d40033;color:white}
+#messages section{border-left:2px solid #ff1749;padding:10px 15px;margin:18px 0;background:#171717}
+pre,#messages p{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:12px;font-size:13px}
+dialog{background:#111;color:white;border:1px solid #555;border-radius:14px;width:min(95vw,1250px)}dialog::backdrop{background:#000b}
+#plot{min-height:320px}
+@media(max-width:900px){.panels{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#tabs{display:grid!important;grid-template-columns:repeat(3,1fr)}#tabs button{font-size:13px;white-space:normal;padding:5px}}
+@media(max-width:620px){.intro{padding:17px}.intro p{font-size:13px}.intro small{letter-spacing:.7px}.kpis article{padding:12px}.kpis strong{font-size:clamp(16px,4.5vw,22px)}.rank{grid-template-columns:100px 1fr 90px;gap:6px;font-size:12px}.actions a:not(.primary){display:block;font-size:12px;padding:9px}.brand span{display:inline}.brand{font-size:15px}.lineup label{flex-basis:110px}#filters label{flex-basis:40%}#filters button{flex:1 1 40%}select{font-size:13px}.chart text{font-size:14px}}
+</style></head><body>
+<header>__BRAND__<nav class="actions"><a href="./">← Overview</a></nav></header>
+<main><nav id="tabs" aria-label="Analytics"></nav><section id="filters"></section><div id="view"></div></main>
+<footer>Zippto v1.1 · Delivered orders · IST · INR <a href="./streamlit.html">Original Streamlit app ↗</a><a href="https://github.com/Shivamsharma765/zippto-nightowl-intelligence">Methods &amp; evidence ↗</a></footer>
+<dialog><button class="ctl" onclick="this.parentNode.close()">Close chart</button><div id="plot"></div></dialog>
+<script>
+'use strict'
+const D=__DATA__
+__JS__
+</script></body></html>

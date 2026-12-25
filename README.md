@@ -28,3 +28,17 @@ The verifier rebuilds in a temporary folder, checks all phases and refreshes rep
 33 tests passed plus dashboard smoke checks, denominator replay and independent verification of 12 SQL results. All 47 regenerated outputs matched after text normalization or one-page PDF text comparison. Live browser checks confirmed 8,968 night buyers, ₹263.46 combined contribution per night buyer and 14,152 forecast orders in both planning and chat. The browser showed the evidence control. Cloudflare blocked a direct scripted download, so the hosted file was checked by behaviour. The staged source was compared locally.
 
 See the [AI disclosure](docs/AI_USAGE.md) and [development history](docs/development_history.md). Earlier phase notes describe the state at that point in development.
+
+## Fast Vercel dashboard
+
+[Overview](https://zippto-nightowl-intelligence.vercel.app/) · [All six views](https://zippto-nightowl-intelligence.vercel.app/explore.html) · [Streamlit fallback](https://zippto-nightowl-intelligence.vercel.app/streamlit.html)
+
+The Vercel build embeds the 352 public store-week aggregates, report summaries and verified question catalogue. JavaScript draws the initial SVG charts and runs local TF-IDF retrieval. Plotly loads on Expand for interactive zoom and export. No Python download is required on the default route. The original Python app remains the reference implementation.
+
+After regenerating dashboard/release.py run these commands from the repository root using Python 3.13 and Node 22. The build refuses a stale snapshot. The parity tests compare the new client with Python and the validated summary.
+
+```powershell
+python -X utf8 scripts/package_fast.py
+node dashboard/build.mjs
+python -X utf8 tests/test_fast.py
+```
