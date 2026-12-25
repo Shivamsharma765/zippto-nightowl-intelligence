@@ -1,0 +1,39 @@
+# Five-minute walkthrough and defence
+
+Use the [live app](https://zippto-night-owl-765.noisybrass256.chatgpt.site/) and keep the [memo](../reports/Zippto_CFO_memo.pdf) open. [Detailed Q&A](walkthrough.md) covers the first seven phases. The notes below tie the bonus features to the decision.
+
+## 1. Establish the loss
+
+Start with Unit economics for all cities and eight weeks. Show 29,343 delivered night orders at −₹21.52 each. Switch to day for ₹97.17. Use Store explorer to check how much an average hides. Night means midnight through 03:59 IST. Convert UTC before classifying. Count delivered non-test orders once. Refunds are separate events linked to the purchase. Counting them again would inflate delivery volume.
+
+**Why is the base case generous?** The cost sheet uses gross delivered value for goods margin. It does not say who funds refunds. Switch from the cost sheet to a 22% reversal and then full platform loss. Night CM falls to −₹24.36 and −₹34.44 respectively. Never stack those two alternatives. The decision survives both. The ₹1.43 million before fixed night costs is positive, so closing hours without actually saving enough costs could hurt contribution.
+
+## 2. Explain the fee decision
+
+Use Fee experiment. Keep all 42,000 assigned customers including zeros. A buyer-only comparison conditions on the outcome the offer could change. A 50/50 split is plausible (p = 0.339 under that assumption). Pre-period activity was imbalanced even after multiple-testing adjustment. Show the [adjusted checks](../reports/experiment/adjusted.csv). Assignment logs are unavailable.
+
+Lift was 14.85% (95% CI 10.09% to 19.83%). Night contribution fell ₹12.48 per assigned customer (95% CI for the difference −₹14.16 to −₹10.80). Lost fees outweighed the demand benefit. Shared capacity was already open in both arms. This comparison cannot price a shutdown.
+
+**Why suspect novelty?** Lift fell from 31.90% in weeks 1–2 to 9.37% later. Compare each person's weekly rate across windows and then compare that change across arms. The gap shrank by 0.01756 orders per customer per week. The split was exploratory. Fading is observable, its cause is uncertain.
+
+## 3. Test the daytime explanation
+
+Select Daytime behaviour and switch between orders and GMV. Of 8,968 night buyers, 7,740 also bought by day. Daytime GMV per person was ₹1,976.54 versus ₹1,978.02 for the other 33,032 people. Frequency was 3.439 versus 3.437. Include zeros to avoid overstating demand. Combined CM was positive at ₹263.46 per night buyer but ₹70.64 lower than in the comparison group.
+
+**Did nights cannibalise day orders?** Relative pre/post change was −0.053 orders (95% CI −0.114 to +0.008). A small decline remains plausible. Buyers chose their cohort through their behaviour. Randomise availability across comparable stores to test displacement, accounting for spillovers.
+
+## 4. Challenge the forecast
+
+Show Demand forecast and open the model comparison. Eight weeks offer little evidence for complex seasonality. Compare five models by rolling forward in time, giving equal weight to each horizon. Last week won with MAE 95.34 and pooled WAPE 2.63%. Only two overlapping full windows were available.
+
+The 95% range of 12,585–15,719 deliveries assumes independent normal weekly changes with no drift. Forecast weeks share shocks. The total uses their joint uncertainty. Costs and mix are held fixed. This is a forecast at the dataset cutoff, not observed December sales.
+
+Move the slider from 14,152 to 20,900. Projected CM starts at −₹332,682.67. Each order contributes about ₹49.30 before ₹1,030,400 fixed costs. Divide fixed cost by the unrounded rate and round up. A nonpositive rate cannot cover fixed costs. Scenarios change the arithmetic without retraining the model.
+
+## 5. Demonstrate evidence and limits
+
+Ask “Night orders in Mumbai”, then “And Hyderabad?” (5,061). Ask “Q6” and open the SQL. Try “Customer phone numbers” to demonstrate refusal. TF-IDF matches wording to supported intents. Calculations use a fixed aggregate snapshot. There is no arbitrary SQL execution or generative model. A wrong intent is possible. Read back the scope and compare evidence before relying on an answer.
+
+**Why separate filters?** Operations filters change the transaction slice. Applying them to the experiment could remove non-buyers, and applying them to the forecast would imply a model fitted to that slice. Independent screens preserve each denominator. Ask the data takes its scope from the question.
+
+**What did AI actually do?** Codex generated code, ran tests, drafted analysis and published the release. Show [the correction log](AI_USAGE.md) and [clean rebuild](../reports/release_evidence.txt). Explain one error and the check that caught it. Claim only manual checks you personally performed. A reproducible number can still reflect a debatable business assumption.

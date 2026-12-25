@@ -1,3 +1,5 @@
+> Phase 11 update · [GitHub publication and live dashboard](../SUBMISSION.md) now include all bonuses. Older deployment notes are historical.
+
 # Zippto Night Owl | AI walkthrough rehearsal
 
 Use these answers as study notes. Explain the logic in your own words. Do not say you personally wrote code or performed reviews unless you did. The times below are a suggested rehearsal, not an official interview format.
@@ -125,7 +127,7 @@ Actual night contribution already reflects the observed waiver policy. The exper
 Store selection identifies purchasers. The experiment needs everyone assigned. The operational view uses 352 store-week-band summaries while the experiment presents fixed aggregate results. The public client contains no customer-level rows. Aggregation is the safeguard. Compression alone offers no confidentiality.
 
 **34. Is the dashboard on GitHub?**  
-The GitHub integration rejected the write with HTTP 403. The public dashboard is served by Sites using stlite and Plotly. The local Git repository holds the development history. Changes there require a separate release. If the browser loads slowly, use the local Streamlit app or the saved answer table.
+Phase 11 resolved the earlier 403 through authenticated Git. The public repository contains the history and dashboard/release.py. Sites hosts the live browser build separately.
 
 **35. What could reverse your recommendation?**  
 Evidence that longer-run customer value exceeds the fee loss, a profitable targeted offer or genuinely avoidable coverage costs could justify another decision. Preserve a comparison group, check the full catchment and measure lost orders, service quality and contribution together. Four weeks is an initial trial proposal, not a powered experiment.

@@ -1,3 +1,5 @@
+> Phase 11 update · [GitHub publication and live dashboard](../SUBMISSION.md) now include all bonuses. Older deployment notes are historical.
+
 # AI assistance and verification | Phase 1
 
 Codex inspected the supplied files, wrote and executed Python and DuckDB SQL, interpreted the profiles and drafted the audit. No human review is claimed. The developer should be able to reproduce the counts and explain the refund decision before submission.

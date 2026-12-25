@@ -1,3 +1,5 @@
+> Phase 11 update · [GitHub publication and live dashboard](../SUBMISSION.md) now include all bonuses. Older deployment notes are historical.
+
 # Development history | Local Git record
 
 This snapshot ends at the code revision used for the M7 rebuild. The final documentation commit follows the snapshot. Run git log --reverse --format="%h %aI %s" to include later commits. Timestamps are Git author dates with their original offsets. The evidence log uses UTC. Neither clock measures hours worked.

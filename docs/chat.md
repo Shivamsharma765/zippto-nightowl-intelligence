@@ -1,3 +1,5 @@
+> Phase 11 update · [GitHub publication and live dashboard](../SUBMISSION.md) now include all bonuses. Older deployment notes are historical.
+
 # Ask Zippto | Phase 10 walkthrough
 
 [Open browser edition](../dashboard/Ask_Zippto.html) · [Actual sample replies](../reports/chat_examples.md) · [Streamlit source](../dashboard/chat_app.py) · [Engine](../dashboard/assistant_engine.py) · [Tests](../tests/test_chat.py)

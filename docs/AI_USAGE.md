@@ -1,3 +1,5 @@
+> Phase 11 update · [GitHub publication and live dashboard](../SUBMISSION.md) now include all bonuses. Older deployment notes are historical.
+
 # M7 | AI use, corrections and evidence
 
 ## Disclosure for the evaluator
@@ -58,3 +60,8 @@ git ls-files data
 ```
 
 The quick replay uses the existing processed data. A full rebuild requires the original ZIP. If a reviewer asks what you checked personally, describe only actions you actually performed. Future manual review should record the date, check, expected value, actual observation and reviewer separately.
+
+
+## Phase 11 release
+
+Codex assembled the six views, wrote the integrated test and documentation, ran the clean rebuild and published the code and site. The initial test targeted a radio by position. It selected the wrong control once the main pane contained a second radio. The corrected test scopes selectors to the sidebar and main pane. Codex also asserted a second chat response after asking only one question. Adding the Hyderabad follow-up fixed the IndexError and checked its actual answer. These were test mistakes. See [the corrected test](../tests/test_release.py) and [release results](../reports/release_evidence.txt). No participant review is implied.

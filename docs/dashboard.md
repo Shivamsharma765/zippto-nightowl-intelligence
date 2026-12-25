@@ -1,3 +1,5 @@
+> Phase 11 update · [GitHub publication and live dashboard](../SUBMISSION.md) now include all bonuses. Older deployment notes are historical.
+
 # Night Owl | Dashboard walkthrough
 
 [Open the public dashboard](https://zippto-night-owl-765.noisybrass256.chatgpt.site/)
