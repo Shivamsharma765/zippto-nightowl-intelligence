@@ -1,0 +1,43 @@
+# Streamlit chat view. Questions are displayed as plain text only.
+def chat_page():
+    with st.sidebar:
+        st.caption("Validated snapshot · v1.1\n\n28 Sep – 22 Nov 2026 IST unless stated. One city and one week per question.")
+        if st.button("Clear conversation"):
+            st.session_state['messages']=[]
+    hero("ZIPPTO   /   ASK THE DATA","What would you like to check?",
+         "Ask about night economics, day orders, the fee experiment or the forecast. Open the evidence under each answer.")
+    st.caption("Local TF-IDF retrieval · No external AI API · Use Q1–Q12 for the verified business questions.")
+    messages=st.session_state.setdefault('messages',[])
+    example=None
+    with st.expander('Suggested questions and supported filters',expanded=not messages):
+        st.write("Choose one or type your own. Try a follow-up like ‘And Mumbai?’ after a metric. New questions use their own filters.")
+        choices=['Why are night orders losing money?','Which city loses the most per night order?',
+                 'What if rider cost decreases by ₹10?','How many orders does Mumbai need to break even?',
+                 'Compare day and night AOV','Night refund rate in Bengaluru week 2',
+                 'Did free delivery work?','Did night orders replace day orders?',
+                 'Forecast night demand','Night repeat rate']
+        cols=st.columns(2)
+        for i,label in enumerate(choices):
+            if cols[i%2].button(label,key='sample_'+str(i)):
+                example=label
+        st.caption("Historical filters · Bengaluru, Hyderabad, Mumbai or Gurugram · Week 1 to 8 · Day or Night. An unspecified margin or break-even question defaults to Night. The rider scenario is for night delivery. Try “What if rider cost falls by ₹5?”")
+    question=st.chat_input("Ask one question, for example “Hyderabad night CM per order”",max_chars=350)
+    if example or question:
+        question=example or question
+        prev=messages[-1][1]['context'] if messages else None
+        item=ask(question,data,BOOK,prev)
+        messages.append((question,item))
+        del messages[:-12]
+    for i,(query,r) in enumerate(messages):
+        with st.chat_message('user'):
+            st.text(query)
+        with st.chat_message('assistant'):
+            st.caption('  ·  '.join(filter(None,[r['kind'],r['scope']])))
+            for line in r['answer'].splitlines():
+                st.text(line)
+            if r['source']:
+                with st.expander('Evidence and calculation'):
+                    st.text(r['evidence'])
+                    st.caption('Source · '+r['source'])
+                    if r.get('sql'):st.code(r['sql'],language='sql')
+    st.stop()
