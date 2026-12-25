@@ -47,3 +47,7 @@ Read the [AI disclosure and error analysis](docs/AI_USAGE.md), [development hist
 ## Phase 8 | Daytime behaviour
 
 [Read the analysis and walkthrough](docs/daytime.md) or open the generated reports/daytime/daytime.html offline. Run python scripts/daytime.py, python tests/test_daytime.py and python scripts/daytime_report.py after Phase 4. The report uses Plotly from dashboard/requirements.txt. Only aggregates leave the in-memory customer table.
+
+## Phase 9 | Four-week forecast
+
+[Walkthrough and backtests](docs/forecast.md) ? [Offline report](reports/forecast/forecast.html) ? [Forecast table](reports/forecast/outlook.csv). After Phase 2 run python scripts/forecast.py, python tests/test_forecast.py and python scripts/forecast_report.py.
