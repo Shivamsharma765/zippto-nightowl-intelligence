@@ -43,3 +43,7 @@ Read the [free delivery experiment walkthrough](docs/experiment.md). Install the
 ## Phase 7
 
 Read the [AI disclosure and error analysis](docs/AI_USAGE.md), [development history](docs/development_history.md), [verification evidence](reports/m7_evidence.txt) and [36 walkthrough questions](docs/walkthrough.md). The quick demo runs with python tests/replay_denominator.py after Phase 2. See the disclosure for the full isolated rebuild.
+
+## Phase 8 | Daytime behaviour
+
+[Read the analysis and walkthrough](docs/daytime.md) or open the generated reports/daytime/daytime.html offline. Run python scripts/daytime.py, python tests/test_daytime.py and python scripts/daytime_report.py after Phase 4. The report uses Plotly from dashboard/requirements.txt. Only aggregates leave the in-memory customer table.

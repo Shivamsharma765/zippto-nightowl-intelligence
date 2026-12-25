@@ -37,3 +37,7 @@ Codex drafted the decision memo, calculated store-level break-even thresholds an
 ## Phase 7 verification
 
 The initial isolated rebuild session ended without a saved evidence file. The next run completed from the supplied ZIP. See [recorded output](../reports/m7_evidence.txt) and the [AI disclosure](AI_USAGE.md). No claim of personal review has been added.
+
+## Phase 8 verification
+
+Codex built the cohort analysis, sensitivity checks, offline report and tests. An initial SQL alias caused a parse error and was changed to level_name. The first draft of the fee comparison inadvertently used total CM after allocated store costs (−₹14.16). Because the experiment holds the store calendar fixed, the correct policy measure is pre-store contribution (−₹7.47). A cross-phase guard now checks agreement with Phase 4. Five tests passed including a separate raw CSV reconstruction. The HTML was checked for embedded charts and displayed numbers in the file, without live browser interaction. Phase 7 evidence covers the prior snapshot, not this bonus.
