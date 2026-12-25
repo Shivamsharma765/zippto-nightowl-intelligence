@@ -1,0 +1,51 @@
+def daytime_view():
+    hero("CUSTOMERS   /   16 WEEKS","Do night buyers spend less by day?",
+         "Compare the same people across eight weeks before and after launch. Cohorts are defined by post-launch night purchases.")
+    a,b=[r for r in bonus['profiles'] if r['level_name']=='cohort']
+    metrics([("Night buyers",f"{a['users']:,}"),("Also buy by day",f"{a['day_buyers']:,}"),
+             ("Combined CM / night buyer",rupee(a['combined_unit'])),("Gap vs no night",rupee(a['combined_unit']-b['combined_unit']))])
+    fields={"Day orders":"frequency","Day GMV (₹)":"spend","Day contribution (₹)":"contribution"}
+    field=fields[st.selectbox("Weekly amount per customer, including zeros",list(fields))]
+    fig=go.Figure()
+    for row,color in zip([a,b],[teal,ink]):
+        series=[r for r in bonus['weekly'] if r['cohort']==row['label']]
+        fig.add_scatter(x=[r['wk'] for r in series],y=[r[field] for r in series],name=row['label'],line_color=color,mode='lines+markers')
+    fig.add_vline(x=8.5,line_dash="dot",line_color=ink)
+    fig.update_xaxes(dtick=1,title="Week since 3 Aug 2026  ·  Night delivery starts in week 9")
+    chart(fig)
+    c=next(r for r in bonus['comparisons'] if r['contrast']=='night_minus_no_night' and r['metric']=='change_orders')
+    st.info(f"Day orders changed by {c['difference']:+.3f} per night buyer relative to others (95% CI {c['low95']:+.3f} to {c['high95']:+.3f}). The interval includes zero. Self-selection prevents a causal claim about displacement.")
+    st.subheader("Post-launch totals per customer")
+    st.table(pd.DataFrame([{'Group':r['label'],'Customers':r['users'],'Day orders':round(r['frequency'],3),
+        'Day GMV':rupee(r['spend']),'Day CM':rupee(r['day_unit']),'Night CM':rupee(r['night_unit']),'Combined CM':rupee(r['combined_unit'])} for r in [a,b]]))
+    st.caption("28 Sep – 22 Nov · Cost sheet · Positive combined contribution includes existing daytime business.")
+
+def forecast_view():
+    import math
+    history=bonus['history']
+    weeks=bonus['outlook'][:-1]
+    total=bonus['outlook'][-1]
+    hero("PLANNING   /   23 NOV – 20 DEC 2026","Can demand cover night costs?",
+         "Four-week network forecast as of 22 Nov. The winning model repeats the last observed week.")
+    metrics([('Deliveries',f"{total['orders']:,}"),('95% prediction range',f"{total['low95']:,} – {total['high95']:,}"),
+             ('Projected CM',rupee(total['cm'])),('Break-even orders',f"{total['break_even_orders']:,}")])
+    level=st.radio("Prediction interval",["95%","80%"],horizontal=True)[:-1]
+    fig=go.Figure()
+    fig.add_scatter(x=[r['week_start'] for r in history],y=[r['orders'] for r in history],name="Observed",line_color=ink)
+    fig.add_scatter(x=[r['start'] for r in weeks],y=[r['orders'] for r in weeks],name="Projected",line_color=teal,
+        error_y=dict(type='data',symmetric=False,array=[r['high'+level]-r['orders'] for r in weeks],arrayminus=[r['orders']-r['low'+level] for r in weeks]))
+    chart(fig)
+    st.caption("Week starting · Bars show weekly uncertainty. The four-week range above is estimated separately. Only two overlapping four-week backtests were possible.")
+    st.subheader("Stress test the four-week plan")
+    volume=st.slider("Night deliveries",0,30000,total['orders'])
+    delta=st.slider("Change in contribution per delivery (₹)",-60,60,0)
+    rate=total['unit_cm']+delta
+    fixed=total['fixed_cost']
+    metrics([("Before fixed costs / order",rupee(rate)),("Scenario CM",rupee(volume*rate-fixed)),
+             ("Required deliveries",f"{math.ceil(fixed/rate):,}" if rate>0 else "Unreachable")])
+    st.caption(f"Fixed cost {rupee(fixed)} · Constant mix and capacity · Scenarios leave the forecast unchanged.")
+    with st.expander("Compare models and inspect city allocations"):
+        st.write("Balanced MAE gives each forecast horizon equal weight. Lower errors are better.")
+        st.table(pd.DataFrame(bonus['models'])[['model','balanced_mae','rmse','wape_pct','next_four_total']].round(2))
+        st.write("Base forecast allocated using recent city shares. These are planning estimates.")
+        st.table(pd.DataFrame(bonus['cities'])[['city','projected_orders','fixed_cost','contribution']].round(2))

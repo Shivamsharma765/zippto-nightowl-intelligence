@@ -1,0 +1,29 @@
+import unittest
+from streamlit.testing.v1 import AppTest
+
+class Release(unittest.TestCase):
+    def test_public_journey(self):
+        app=AppTest.from_file('dashboard/release.py',default_timeout=50).run()
+        self.assertEqual(app.metric[0].value,'29,343')
+        for page in ['Store explorer','Fee experiment','Daytime behaviour','Demand forecast','Ask the data','Unit economics']:
+            app.sidebar.radio[0].set_value(page).run()
+            self.assertFalse(app.exception,page)
+            if page=='Daytime behaviour':
+                self.assertEqual(app.metric[2].value,'₹263.46')
+                app.selectbox[0].set_value('Day GMV (₹)').run()
+                self.assertIn('-0.053',app.info[0].value)
+            if page=='Demand forecast':
+                self.assertEqual(app.metric[5].value,'−₹332,682.67')
+                app.main.radio[0].set_value('80%').run()
+                app.slider[0].set_value(20900).run()
+                self.assertFalse(app.metric[5].value.startswith('−'))
+                app.slider[1].set_value(-60).run()
+                self.assertEqual(app.metric[6].value,'Unreachable')
+            if page=='Ask the data':
+                app.chat_input[0].set_value('Night orders in Mumbai').run()
+                app.chat_input[0].set_value('And Hyderabad?').run()
+                self.assertIn('5,061',app.session_state['messages'][1][1]['answer'])
+        self.assertEqual(app.metric[0].value,'29,343')
+
+if __name__=='__main__':
+    unittest.main(verbosity=2)

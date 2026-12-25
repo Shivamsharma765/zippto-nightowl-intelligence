@@ -12,7 +12,7 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 def git(*args):
     return subprocess.check_output(['git',*args],text=True).strip()
-log=['Zippto Night Owl | M7 verification',datetime.now(timezone.utc).isoformat(),
+log=['Zippto Night Owl | Final verification',datetime.now(timezone.utc).isoformat(),
      'Source HEAD before run '+git('rev-parse','HEAD'),
      'Python '+platform.python_version()+' on '+platform.system(),
      ' '.join(k+'=='+meta.version(k) for k in ['duckdb','numpy','scipy','pandas','streamlit','plotly','reportlab','pypdf']),
@@ -32,7 +32,11 @@ with tempfile.TemporaryDirectory(prefix='nightowl-') as tmp:
     (folder/'dashboard/app.py').unlink()
     for file in ['scripts/build.py','scripts/answers.py','scripts/experiment.py',
                  'tests/test_experiment.py','tests/replay_denominator.py',
-                 'scripts/package_dashboard.py','tests/test_dashboard.py','scripts/cfo.py']:
+                 'scripts/package_dashboard.py','tests/test_dashboard.py','scripts/cfo.py',
+                 'scripts/daytime.py','tests/test_daytime.py','scripts/daytime_report.py',
+                 'scripts/forecast.py','tests/test_forecast.py','scripts/forecast_report.py',
+                 'scripts/package_chat.py','tests/test_chat.py','scripts/chat_examples.py',
+                 'scripts/package_release.py','tests/test_release.py']:
         cmd=[sys.executable,'-X','utf8',file]
         if file=='scripts/build.py':
             cmd.append(str(archive))
@@ -47,7 +51,7 @@ with tempfile.TemporaryDirectory(prefix='nightowl-') as tmp:
                 log.append(line)
         print('Passed',file,flush=True)
     log.append('\nRebuilt outputs compared with workspace | SHA256 of rebuilt content')
-    for p in sorted([*(folder/'reports').rglob('*'),folder/'dashboard/app.py']):
+    for p in sorted([*(folder/'reports').rglob('*'),folder/'dashboard/app.py',folder/'dashboard/chat_app.py',folder/'dashboard/Ask_Zippto.html',folder/'dashboard/release.py']):
         if not p.is_file():
             continue
         rel=p.relative_to(folder)
@@ -67,8 +71,8 @@ with tempfile.TemporaryDirectory(prefix='nightowl-') as tmp:
             if p.is_file():
                 log.append('INPUT '+p.relative_to(root).as_posix()+' '+digest(p))
 log.append('Tracked paths under data/ at run time = '+str(len(git('ls-files','data').splitlines())))
-path=root/'reports/m7_evidence.txt'
+path=root/'reports/release_evidence.txt'
 path.write_text('\n'.join(log)+'\n',encoding='utf8')
 if any(s.startswith('REVIEW') for s in log):
-    raise ValueError('Inspect mismatched files in reports/m7_evidence.txt')
+    raise ValueError('Inspect mismatched files in reports/release_evidence.txt')
 print('Rebuilt reports and dashboard matched.')
