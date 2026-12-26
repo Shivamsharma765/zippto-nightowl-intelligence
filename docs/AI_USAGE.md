@@ -71,3 +71,7 @@ Codex assembled the six views, wrote the integrated test and documentation, ran 
 Codex implemented the responsive overview and JavaScript client, adapted the local TF-IDF engine, connected GitHub and Vercel, tested all six production views and updated the evidence and walkthrough. The participant requested the design and speed changes. These checks were automated or performed by Codex.
 
 A first test importer tried to read dynamic Python expressions as literal expected answers. After that error was fixed it incorrectly classified two valid UI questions, Mumbai night orders and Q6, as refusal cases. Codex restricted the importer to the intended supported and rejection lists and kept the generated 64-slice comparisons separate. See [the importer](../tests/test_fast.py) and [browser logic tests](../tests/fast.mjs). The final review also found an obsolete dashboard link in the CFO PDF. The generator and verifier now check the PDF link directly.
+
+## M5 review
+
+The participant identified missing metrics, granular hours, assignment controls and the platform disclosure. Codex implemented the [aggregate exporter](../scripts/segments.py), both clients and checks. The first full comparison flagged four files despite matching calculations. Sorting the repeat lookup keys fixed unstable serialization. The underlying segment values compared equal before and after sorting. The empty 04–05 check also revealed that DuckDB countif on an empty set returned null. The check now treats empty counts as zero and leaves fractions with zero denominators undefined.

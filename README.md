@@ -1,8 +1,16 @@
 # Zippto Night Owl | Are late-night orders profitable?
 
+[Hosted Streamlit dashboard](https://zippto-nightowl-intelligence.vercel.app/streamlit.html) · All six views, filters, drill-downs and Plotly charts.<br>
+[Fast Vercel dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html) · Same validated results with no Python startup.<br>
+[CFO report](reports/Zippto_CFO_memo.pdf) · Night deliveries lost ₹21.52 per order. Keep the ₹25 fee and pause expansion.
+
 [Live dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html) · [Submission and rubric](SUBMISSION.md) · [CFO memo](reports/Zippto_CFO_memo.pdf) · [Walkthrough](docs/final_walkthrough.md) · [Test evidence](reports/release_evidence.txt)
 
 Night deliveries lost ₹21.52 per order after store costs. Keep the ₹25 fee and pause expansion. Explore the unit economics, individual stores, fee experiment, daytime behaviour, demand forecast and evidence-backed chat in one app.
+
+## M5 dashboard controls
+
+Unit economics and Store explorer support city, store, week range, delivery window, IST hour band, assignment group and refund treatment. Choose 00–03, 04–05, 06–21 or 22–23. Changing Day or Night resets the hour band. The overview also includes gross GMV and repeat rate. [Metric definitions and demo](docs/final_walkthrough.md#7-defend-the-dashboard-filters).
 
 ## Review the project
 
@@ -12,18 +20,18 @@ Night deliveries lost ₹21.52 per order after store costs. Keep the ₹25 fee a
 
 ## Why the dashboard opens faster
 
-The default route renders interactive SVG charts, filters and local TF-IDF chat from 352 validated store-week aggregates and precomputed reports. There is no Python runtime download on this route. Expand loads Plotly for zoom and PNG export. The [original Streamlit dashboard](https://zippto-nightowl-intelligence.vercel.app/streamlit.html) remains available for comparison.
+The default route renders interactive SVG charts, filters and local TF-IDF chat from 352 base aggregates, 1,152 hour and assignment aggregates, distinct buyer counts and precomputed reports. There is no Python runtime download on this route. Expand loads Plotly for zoom and PNG export. The [original Streamlit dashboard](https://zippto-nightowl-intelligence.vercel.app/streamlit.html) remains available for comparison.
 
 |Vercel page|Compressed response, last transfer|Median of three downloads|
 |---|---:|---:|
-|Overview|5,738 bytes|0.167 s|
-|Six views|42,883 bytes|0.351 s|
+|Overview|5,893 bytes|0.475 s|
+|Six views|124,020 bytes|0.390 s|
 
 [Public checks and raw timings](reports/vercel_check.txt) cover HTTP transfers. They exclude browser rendering and later Plotly downloads. Network and cache conditions vary.
 
 ## Release verification
 
-33 Python tests passed. All 12 SQL answers matched independent calculations and all 52 rebuilt outputs matched. The fast client passed 449 prompt checks plus suggestions, follow-ups and 30 contribution comparisons. See [recorded results](reports/release_evidence.txt).
+34 Python tests passed. All 12 SQL answers matched independent calculations and all 52 rebuilt outputs matched. The fast client passed 449 prompt checks plus suggestions, follow-ups and 30 contribution comparisons and 45 independent M5 filter checks. See [recorded results](reports/release_evidence.txt).
 
 ## Reproduce the dashboard
 

@@ -124,7 +124,7 @@ Actual night contribution already reflects the observed waiver policy. The exper
 ## Product, limitations and recovery
 
 **33. Why does the experiment ignore the store widget?**  
-Store selection identifies purchasers. The experiment needs everyone assigned. The operational view uses 352 store-week-band summaries while the experiment presents fixed aggregate results. The public client contains no customer-level rows. Aggregation is the safeguard. Compression alone offers no confidentiality.
+Store selection identifies purchasers. The experiment needs everyone assigned. The operational view uses 352 base summaries plus hour and assignment aggregates and precomputed repeat counts while the experiment presents fixed aggregate results. The public client contains no customer-level rows. Aggregation is the safeguard. Compression alone offers no confidentiality.
 
 **34. Is the dashboard on GitHub?**  
 Phase 11 resolved the earlier 403 through authenticated Git. The public repository contains the history and dashboard/release.py. Vercel serves the [fast dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html) from dashboard/build.mjs. See the [current demo](final_walkthrough.md).

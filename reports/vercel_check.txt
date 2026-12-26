@@ -1,6 +1,6 @@
-Public Vercel check · 2026-12-26T07:42:48.116076+00:00
+Public Vercel check · 2026-12-26T08:24:52.504990+00:00
 curl --compressed, fresh process per request, seconds to download and compressed bytes. No browser rendering measured.
-index.html HTTP 200 · matches local build after newline normalization · 5738 bytes last transfer · seconds [0.167071, 0.111701, 0.354339] · median 0.167071
-explore.html HTTP 200 · matches local build after newline normalization · 42883 bytes last transfer · seconds [0.38578, 0.350544, 0.142232] · median 0.350544
-streamlit.html HTTP 200 · matches local build after newline normalization · 1641 bytes last transfer · seconds [0.115213] · median 0.115213
-app.py HTTP 200 · matches local build after newline normalization · 39026 bytes last transfer · seconds [0.148745] · median 0.148745
+index.html HTTP 200 · matches local build after newline normalization · 5893 bytes last transfer · seconds [0.61964, 0.475014, 0.408398] · median 0.475014
+explore.html HTTP 200 · matches local build after newline normalization · 124020 bytes last transfer · seconds [0.689668, 0.389936, 0.169817] · median 0.389936
+streamlit.html HTTP 200 · matches local build after newline normalization · 1641 bytes last transfer · seconds [0.320631] · median 0.320631
+app.py HTTP 200 · matches local build after newline normalization · 119454 bytes last transfer · seconds [0.376665] · median 0.376665

@@ -4,6 +4,8 @@
 
 [Open the public dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html)
 
+[Hosted Streamlit version](https://zippto-nightowl-intelligence.vercel.app/streamlit.html) · [Hour bands, group filters and repeat-rate definitions](final_walkthrough.md#7-defend-the-dashboard-filters)
+
 ## A two-minute demonstration
 
 1. Start at **Unit economics** with all cities, night, weeks 1-8 and the cost-sheet treatment. The INR 48.71 contribution before store costs cannot cover INR 70.23 of store costs. The resulting loss of INR 21.52 per delivery reconciles to Phase 2. Hover over weekly points and the cost bars to trace it.
