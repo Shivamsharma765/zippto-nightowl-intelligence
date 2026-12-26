@@ -1,7 +1,7 @@
 # Zippto Night Owl | Are late-night orders profitable?
 
 **[Open Zippto Night Owl](https://zippto-nightowl-intelligence.vercel.app/)** · Dashboard opens first. Select Overview for the executive summary or Streamlit for the Python workspace on the same page.
-**[Report link · Complete seven-page PDF](reports/Zippto_Full_Report.pdf)** · CFO memo, 12 answers with SQL, data quality, experiment and AI judgment.
+**[Report link · Complete eight-page PDF](reports/Zippto_Full_Report.pdf)** · CFO memo, 12 answers with SQL, data quality, experiment and AI judgment. Page 8 adds [city and hour economics](reports/hour_city.csv) and five experiment outcomes.
 
 [Submission and rubric](SUBMISSION.md) · [CFO memo](reports/Zippto_CFO_memo.pdf) · [Walkthrough](docs/final_walkthrough.md) · [Test evidence](reports/release_evidence.txt)
 
@@ -29,7 +29,7 @@ The default route renders interactive SVG charts, filters and local TF-IDF chat 
 
 ## Release verification
 
-34 Python tests passed. All 12 SQL answers matched independent calculations and all 53 rebuilt outputs matched. The fast client passed 449 prompt checks plus suggestions, follow-ups and 30 contribution comparisons and 45 independent M5 filter checks. See [recorded results](reports/release_evidence.txt).
+35 Python tests passed. All 12 SQL answers matched independent calculations and all 54 rebuilt outputs matched. The fast client passed 449 prompt checks plus suggestions, follow-ups and 30 contribution comparisons and 45 independent M5 filter checks. See [recorded results](reports/release_evidence.txt).
 
 ## Reproduce the dashboard
 

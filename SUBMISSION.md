@@ -1,7 +1,7 @@
 # Zippto Night Owl | AccioJob India AI Open
 
 **[Open Zippto Night Owl](https://zippto-nightowl-intelligence.vercel.app/)** · Dashboard opens first. Select Overview for the executive summary or Streamlit for the Python workspace on the same page.
-**[Report link · Complete seven-page PDF](reports/Zippto_Full_Report.pdf)** · CFO memo, 12 answers with SQL, data quality, experiment and AI judgment.
+**[Report link · Complete eight-page PDF](reports/Zippto_Full_Report.pdf)** · CFO memo, 12 answers with SQL, data quality, experiment and AI judgment. Page 8 adds [city and hour economics](reports/hour_city.csv) and five experiment outcomes.
 
 [Source and history](https://github.com/Shivamsharma765/zippto-nightowl-intelligence) · [CFO memo](reports/Zippto_CFO_memo.pdf) · [Walkthrough](docs/final_walkthrough.md)
 
@@ -29,15 +29,15 @@ These are available marks, not a score. The chatbot uses local TF-IDF retrieval,
 |M1|All nine source files matched the supplied ZIP. Six audit tests cover the snapshot. Retain the anomaly and exclusion trail.|
 |M2|Five economics tests passed. Compare 30 geography, delivery window and refund combinations with validated totals. Refund funding remains an assumption.|
 |M3|All 12 SQL results matched independent raw CSV calculations.|
-|M4|Four tests and the denominator replay passed. Show the baseline imbalance, assignment uncertainty, intervals and direct fading test.|
+|M4|Five tests and the denominator replay passed. Show the baseline imbalance, assignment uncertainty, intervals and direct fading test.|
 |M5|Dashboard and Streamlit include GMV, repeat rates, hour bands and group filters. All 45 filter checks matched DuckDB. The unified page and Python source matched the local build. Both older addresses redirect to the same page. The live six-view check included a city and store drill-down, refund changes, phone layout, chatbot evidence and Plotly expansion.|
 |M6|The rebuilt PDF has one page, matching text and a verified Vercel link. It covers all four cities, fee policy and financial risks.|
 |M7|The AI log records implementation, mistakes and repairs. Git contains development history. Automated checks do not establish personal review.|
 |Daytime|Five tests passed. Report spending, order frequency, overall contribution and the uncertainty around displacement. Cohorts were self-selected.|
 |Forecast|Five tests passed. Compare five models and show both prediction levels and fixed-cost sensitivity. Only two overlapping full backtest windows were available.|
-|Chat|Seven Python tests and 449 browser logic prompt checks passed, plus suggestions and follow-ups. The chatbot uses retrieval and scoped arithmetic. Confirm whether the portal requires a generative model.|
+|Chat|Seven Python tests and 449 browser logic prompt checks passed, plus suggestions and follow-ups. The chatbot uses retrieval and scoped arithmetic. The brief asks for an ask-the-data chat. This implementation retrieves evidence without generating free-form SQL.|
 
-The [clean rebuild](reports/release_evidence.txt) passed 34 Python tests including one integrated journey, additional dashboard smoke checks and 53 output comparisons. Prompt and scenario checks are separate from that test count. See the [performance evidence](reports/vercel_check.txt) for network measurements.
+The [clean rebuild](reports/release_evidence.txt) passed 35 Python tests including one integrated journey, additional dashboard smoke checks and 54 output comparisons. Prompt and scenario checks are separate from that test count. See the [performance evidence](reports/vercel_check.txt) for network measurements.
 
 ## Delivery
 

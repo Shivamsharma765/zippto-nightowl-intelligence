@@ -100,3 +100,9 @@ Use the Phase 2 alternatives separately. Refund funding is unspecified. All thre
 ## 6. Reproduction and evidence
 
 After the Phase 2 build, run python scripts/experiment.py then python tests/test_experiment.py at repository root. The [SQL](../scripts/experiment.sql) constructs one customer row with zero-filled counts. The [analysis](../scripts/experiment.py) uses NumPy and SciPy. The [independent tests](../tests/test_experiment.py) recompute from raw events. The [results directory](../reports/experiment/) includes assignment, arm totals, balance, effects, lift, weekly comparisons, bootstrap, adjustment and scaled impact. In effects.csv, buyer is a proportion, weekly values are per user and monetary values are INR. An exported p of zero reflects numerical underflow.
+
+## Did free delivery increase basket size?
+
+The ₹46.57 increase in night GMV per assigned user combines order frequency and basket size. AOV isolates the average order. Divide total night GMV by the number of night orders in each arm. The unrounded estimates differ by ₹0.99 (95% CI −₹4.21 to ₹6.19, p=0.708). Treating every order as independent would ignore repeat buyers. The delta method computes each assigned customer's residual GMV minus arm AOV times their orders, divided by mean orders per assignee. Sum the two arm variances of the mean and take the square root for the standard error. A separate covariance calculation checks it.
+
+Conversion increased by 0.35 percentage points (95% CI −0.43 to +1.14, p=0.377). Both intervals include zero. The order lift is consistent with greater frequency, but the mix of buyers could change. The clearest commercial result is the ₹12.48 loss in incremental night contribution per assigned user. Page 8 of the report compares all five outcomes.

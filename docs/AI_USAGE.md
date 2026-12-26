@@ -75,3 +75,7 @@ A first test importer tried to read dynamic Python expressions as literal expect
 ## M5 review
 
 The participant identified missing metrics, granular hours, assignment controls and the platform disclosure. Codex implemented the [aggregate exporter](../scripts/segments.py), both clients and checks. The first full comparison flagged four files despite matching calculations. Sorting the repeat lookup keys fixed unstable serialization. The underlying segment values compared equal before and after sorting. The empty 04–05 check also revealed that DuckDB countif on an empty set returned null. The check now treats empty counts as zero and leaves fractions with zero denominators undefined.
+
+## Final review correction
+
+AI initially covered GMV per assigned customer but missed a separate AOV interval. Comparing the output to M4 exposed the missing denominator. AI added a customer-level ratio calculation and a covariance-based test in tests/test_experiment.py. The test passed. The correction prevents an unsupported claim about larger baskets. AI also drafted the courier SVG, report appendix and draft form text. The participant must personally verify and explain the work before attesting.

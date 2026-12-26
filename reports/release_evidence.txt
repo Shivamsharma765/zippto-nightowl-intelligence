@@ -1,6 +1,6 @@
 Zippto Night Owl | Final verification
-2026-12-26T08:55:29.540215+00:00
-Source HEAD before run 60e1038372d0b25bb5ca9becedb7deeb65dc1104
+2026-12-26T09:06:44.539623+00:00
+Source HEAD before run 3eea36d8cd22071e5735469198140e5e6ab5b293
 Python 3.13.9 on Windows
 duckdb==1.4.3 numpy==2.2.6 scipy==1.15.3 pandas==2.3.3 streamlit==1.51.0 plotly==6.4.0 reportlab==5.2.0 pypdf==7.4.2
 Archive SHA256 51695f151f550dbf3268389acac242c2fae7973002977125c353b34df342946e
@@ -8,14 +8,14 @@ Existing raw files match all nine ZIP members byte for byte.
 Node v22.19.0
 
 PASS scripts/build.py
-Ran 6 tests in 1.247s
+Ran 6 tests in 1.185s
 OK
 test_costs (__main__.Validation.test_costs) ... ok
 test_idle (__main__.Validation.test_idle) ... ok
 test_population (__main__.Validation.test_population) ... ok
 test_raw_csv_reconciliation (__main__.Validation.test_raw_csv_reconciliation) ... ok
 test_refunds (__main__.Validation.test_refunds) ... ok
-Ran 5 tests in 4.517s
+Ran 5 tests in 5.730s
 OK
 Validated Phase 2 files published locally.
 
@@ -26,7 +26,7 @@ PASS scripts/experiment.py
 Assignment, fee, weekly, Q12 and contribution checks passed.
 
 PASS tests/test_experiment.py
-Ran 4 tests in 2.510s
+Ran 5 tests in 2.064s
 OK
 
 PASS tests/replay_denominator.py
@@ -45,7 +45,7 @@ Dashboard smoke checks passed
 PASS scripts/cfo.py
 
 PASS scripts/full_report.py
-Validated seven pages, original memo, 12 questions, result values and 13 SQL blocks.
+Validated eight pages, original memo, 12 questions, result values and 13 SQL blocks.
 
 PASS scripts/daytime.py
 
@@ -55,7 +55,7 @@ test_groups (__main__.Daytime.test_groups) ... ok
 test_policy (__main__.Daytime.test_policy) ... ok
 test_segments (__main__.Daytime.test_segments) ... ok
 test_trends (__main__.Daytime.test_trends) ... ok
-Ran 5 tests in 4.601s
+Ran 5 tests in 3.590s
 OK
 
 PASS scripts/daytime_report.py
@@ -68,7 +68,7 @@ test_city_reconciliation (__main__.Forecast.test_city_reconciliation) ... ok
 test_costs (__main__.Forecast.test_costs) ... ok
 test_every_backtest (__main__.Forecast.test_every_backtest) ... ok
 test_intervals (__main__.Forecast.test_intervals) ... ok
-Ran 5 tests in 1.432s
+Ran 5 tests in 1.358s
 OK
 
 PASS scripts/forecast_report.py
@@ -82,8 +82,8 @@ test_official (__main__.Chat.test_official) ... ok
 test_packaging (__main__.Chat.test_packaging) ... ok
 test_rejections (__main__.Chat.test_rejections) ... ok
 test_supported (__main__.Chat.test_supported) ... ok
-test_ui (__main__.Chat.test_ui) ... 2026-12-26 14:26:26.138 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-Ran 7 tests in 1.991s
+test_ui (__main__.Chat.test_ui) ... 2026-12-26 14:37:34.808 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Ran 7 tests in 1.401s
 OK
 
 PASS scripts/chat_examples.py
@@ -91,9 +91,9 @@ PASS scripts/chat_examples.py
 PASS scripts/package_release.py
 
 PASS tests/test_release.py
-test_public_journey (__main__.Release.test_public_journey) ... 2026-12-26 14:26:40.666 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-test_segments (__main__.Release.test_segments) ... 2026-12-26 14:26:44.011 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-Ran 2 tests in 4.578s
+test_public_journey (__main__.Release.test_public_journey) ... 2026-12-26 14:37:45.863 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_segments (__main__.Release.test_segments) ... 2026-12-26 14:37:48.581 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Ran 2 tests in 3.737s
 OK
 
 PASS scripts/package_fast.py
@@ -105,14 +105,14 @@ PASS tests/test_fast.py
 449 prompt checks, all suggestions, follow-ups and 30 contribution scenarios passed
 
 Rebuilt outputs compared with workspace | SHA256 of rebuilt content
-MATCH dashboard/app.py | text, normalized newlines/BOM | 54a83ba4db746eeb3c5fbe3a8bebc863123a997b35472fe7db08c03db1c68d36
-MATCH dashboard/Ask_Zippto.html | text, normalized newlines/BOM | d685c58e9d8c1b080563cfd1876a141888e72dff92eff12c6eeeb9f45ce609e2
-MATCH dashboard/chat_app.py | text, normalized newlines/BOM | e2cd1f19c677e7e56653373e3bfc57b691bd52d92faa9c9f1a293137a57bb0a1
-MATCH dashboard/release.py | text, normalized newlines/BOM | 3aaf627b80ca0090063ebc5bf1d18f51baebd29916298f3f4be9c5db08531cc1
-MATCH dashboard/snapshot.json | text, normalized newlines/BOM | ea7e434f6c22f27b86c60d58fc72bae7120efd2b79fdceeb7f8deecccff77c34
-MATCH dist/app.py | text, normalized newlines/BOM | 3aaf627b80ca0090063ebc5bf1d18f51baebd29916298f3f4be9c5db08531cc1
+MATCH dashboard/app.py | text, normalized newlines/BOM | 9fc5e527821d00d718b188d86ad6fff908d14d91950dccfd80acc8a189c8d781
+MATCH dashboard/Ask_Zippto.html | text, normalized newlines/BOM | 31e270e07d8ee40d3e1a804098149dce4dcdbc8e2442b42e44f36d1124f15839
+MATCH dashboard/chat_app.py | text, normalized newlines/BOM | d405031f5effc68d7541dcf4cb9f0d76807079190d02f3920745d8847f7ab990
+MATCH dashboard/release.py | text, normalized newlines/BOM | 4433b41feae7e85a8df5eb7699612ca323410a8995df53bab420cf4a4553ac6f
+MATCH dashboard/snapshot.json | text, normalized newlines/BOM | 5494bfb0dad2b160978e70161cd0a413f2014ccb282bd4e7a7a03ee5ab6161d6
+MATCH dist/app.py | text, normalized newlines/BOM | 4433b41feae7e85a8df5eb7699612ca323410a8995df53bab420cf4a4553ac6f
 MATCH dist/explore.html | text, normalized newlines/BOM | eecb20f0ee8fa3828c030bee47bd4145afa7b77ddf107ac468eb1f46b8db18a4
-MATCH dist/index.html | text, normalized newlines/BOM | 9393a624d0bdf6d78fd01e09066f210ec92ecf65c17f2ab36caf457db7deadfa
+MATCH dist/index.html | text, normalized newlines/BOM | 8ef37b251e6f0e1dede339b78e3768aa56e7363bb40b5fb894e56e0bcd97cb64
 MATCH dist/streamlit.html | text, normalized newlines/BOM | eecb20f0ee8fa3828c030bee47bd4145afa7b77ddf107ac468eb1f46b8db18a4
 MATCH reports/anomalies.csv | text, normalized newlines/BOM | 3ef5a1f353fad8215f5b75b27ab62c5aa0047d79a470f34e980c0033d77b497f
 MATCH reports/answers.csv | text, normalized newlines/BOM | 2d543eb5539597905f4c8b5f2a4ed49ac674efd5e8b567633091d2de0b6f1574
@@ -133,7 +133,7 @@ MATCH reports/experiment/arms.csv | text, normalized newlines/BOM | efe7c51b8f10
 MATCH reports/experiment/assignment.csv | text, normalized newlines/BOM | 209294e64247c1b5a56d825cef6e7f9be62dc2b157bee2aa8c44f77c3dae2cc9
 MATCH reports/experiment/balance.csv | text, normalized newlines/BOM | 22cce357a953cedda60793c144a26dee3765af0cce0534272742c453fe1418a0
 MATCH reports/experiment/bootstrap.csv | text, normalized newlines/BOM | f3ca15d9cdeaa56afad13ea71aa15d0d6f1c0667f87a28f3d347e3bec586ef18
-MATCH reports/experiment/effects.csv | text, normalized newlines/BOM | f32cb8212e443caae57a3ddc912b80bcf071902eda641d1d3b4c6505523f507c
+MATCH reports/experiment/effects.csv | text, normalized newlines/BOM | 7a45aae942a1b3e6e2595d56af79c46ff6cb16eb5682a3c197139930556baaaf
 MATCH reports/experiment/lift.csv | text, normalized newlines/BOM | 4188ff1bb334a9a0e50656c7de67db94e03da63db1ec068e79e5e3931a677e8d
 MATCH reports/experiment/scaled.csv | text, normalized newlines/BOM | ef824b403c7c9d775d3958e2fd8a5235ee308444f36b078bf316656631c036d2
 MATCH reports/experiment/weekly.csv | text, normalized newlines/BOM | 9479754eceeac8e5b54872d73bead529911a8e5aabdae3977998e60d11525000
@@ -149,6 +149,7 @@ MATCH reports/forecast/history.csv | text, normalized newlines/BOM | c51094462b7
 MATCH reports/forecast/models.csv | text, normalized newlines/BOM | 40bdebbb2c3c79754770978e6155b579d36d13bce912f4afb68356fe8e6be5b7
 MATCH reports/forecast/outlook.csv | text, normalized newlines/BOM | 6d14a215ae10f1d028b9bcdc8f0b1a7eedcb58b7168f04063af1558f5b3f9846
 MATCH reports/forecast/scenarios.csv | text, normalized newlines/BOM | cafa0f555a167da706acc0098a2cc3c486d9cb11b6de1a1abf55b828b3019541
+MATCH reports/hour_city.csv | text, normalized newlines/BOM | 63866a8a5f38b96e53a2dcb3ebc3147201e280c9fbd51fbd3c73ccaf4db407fb
 MATCH reports/integrity.csv | text, normalized newlines/BOM | eb97f953dfe09028cb1920f30d854c0bf59c0fae63ad74680bdb5a2ab58f7875
 MATCH reports/inventory.csv | text, normalized newlines/BOM | dc7f6e7d77924ce6f1419d1598f9331b0c5cbad316de31a9e238853d6d8e4241
 MATCH reports/refund_checks.csv | text, normalized newlines/BOM | e7513d67d64e62efc8865ac3a2ae93b52475d28e7e9adcf1455d36bcb9b5286e
@@ -157,7 +158,7 @@ MATCH reports/summary.csv | text, normalized newlines/BOM | 25903138935d8405fc76
 MATCH reports/timing.csv | text, normalized newlines/BOM | 512faee7b2cbc5b38b272a6ac218e5b6213778e30e49b8fe9a367826bbc31ec1
 MATCH reports/unit_bridge.csv | text, normalized newlines/BOM | ca497f54e615074f2b662f4cca39e15c097015d9bf4189c3f7cc3e351d9e45c4
 MATCH reports/Zippto_CFO_memo.pdf | 1-page text and Vercel link | 84b57240cf701c4bfb86902219df36e2f7a63c791fc1558736aa99bfe51a9963
-MATCH reports/Zippto_Full_Report.pdf | 7-page text and Vercel link | b2445c6972fc9499c48afb52adb2b5cc33667ebb6ae19bdbda2c47fa09024fa3
+MATCH reports/Zippto_Full_Report.pdf | 8-page text and Vercel link | 459760099ceab7d828f6b6f79d0841fa5fbd8d00aeeced3bb01b6f7e1ca73bb5
 INPUT scripts/answers.py 09f5f15594af1f01f1dc3719210f03d70fa709daa76ea9bde6c5a110bacabf1e
 INPUT scripts/answers.sql 937db0970a5afdb625a2352e4bd088045e2ec0dcaf4690c62686d61b42fa77cb
 INPUT scripts/audit.py dd97dd995583284e28b0a710656a9e1f04f0fc707adf02d140d4b6a7db2e91e0
@@ -169,18 +170,19 @@ INPUT scripts/daytime.py 9f7be6df71153ea8dc7f91babdcfbeb7a54072b01bd580daeb3446f
 INPUT scripts/daytime.sql 24ab0198e4924aa64cdba526facf0d2fed0af948939d8f089bd2321283444e89
 INPUT scripts/daytime_report.py d29dac7ffe33d263b1b5d9b5ab5c392cfe0eb9b6b1c3651772e0d4210ba5187b
 INPUT scripts/economics.sql dfbf4a00e9b55ec0bff04459e715f606532ace21f37ff943a40f85795784fe92
-INPUT scripts/experiment.py f8f18ded3a48fe203a697d31288cb03c4d00cbaab7647424233813c73e7d0eb9
+INPUT scripts/experiment.py 8cc90b0102ab0757860f217eccdcdbcf25f1dd78d13ec6d706dfbc69b784104c
 INPUT scripts/experiment.sql 0f68d963b1f90304c8ea9fa5445ab0da92c96a6734490fd823344c063c5b1605
 INPUT scripts/forecast.py 5d7f6f096365afafc1cf9587c095d7c62ba78226a37a04b77ffe3fcfb44f01c8
 INPUT scripts/forecast.sql 8111a192af7c36283e59be7f5bd33acae7cde8c52bf93ba760059710f7b1d97d
 INPUT scripts/forecast_report.py 69f03928294877cc56839b82de19669093e66f1c6030461da8c28e5c4c9f51e8
-INPUT scripts/full_report.py 1b925521e0a085ea776bc469e153e94a5ae2362fe170d5e8baa2d4d90bec2ded
+INPUT scripts/full_report.py 0e3f6b3bb43279fabb1c8b99ad5b4d6c7056c416e4c340cc64ccffcabcd22e5d
+INPUT scripts/hour_city.sql a7bfc9f4a868c90b4f3b30cf10e58669991c007baebb676c8d32c8680be0237c
 INPUT scripts/package_chat.py fac47fed275427e0ae138058b0349c8cd9b309f87973b3b058d15af182f2753f
 INPUT scripts/package_dashboard.py 9a01870821e2be8e76a98be342c808ebb431263d66cd966779b7757120adb1e8
 INPUT scripts/package_fast.py 2855fcf2a4cfd1aec10c8aa757bb2b9def747e7e5b465973c16c7642ef0eb2c7
 INPUT scripts/package_release.py 647e85a483b68c1327491dd0c48f62a4b2b1dbf0bfcf99d013adfeaeb396de69
 INPUT scripts/segments.py aaef86e05bb31c02e6055bab5b8323caaeeb24b31163d4f94144683b1e24ea33
-INPUT scripts/verify_release.py 44aeedde812a72484dc107a231e4adf1e43f3509acdf0615499ebc27d3b9246a
+INPUT scripts/verify_release.py eb5542bf23b8b219296aa16293108f8c08ef4a5f5d57f5b5f9c39017bc441003
 INPUT scripts/walkthrough.sql 28cabfcd4fdf9dd30f419587f5e14ea041f407947924f4c7b39f3ba080eee8b7
 INPUT tests/fast.mjs 7d1fe82c4b31b11a10fd9f2181dba83ebded7047ba30fd7bf2c04f18519f6104
 INPUT tests/replay_denominator.py 0826e686f9f76074be39d26b956a2181036993b13f8a43cf725b98be68a169ab
@@ -189,30 +191,30 @@ INPUT tests/test_chat.py b47e1f194c72876373fcb86998ee488d3aac31c70a7a303773c8cd3
 INPUT tests/test_dashboard.py c4d2c7b33a9ac9a38ca585fca38bd3c0c1e6fbb13679ddf14e763fff06bb0dd5
 INPUT tests/test_daytime.py ca548c7c3989c4f7b4cf864128d2c47f9366edb3984a8544c4a0f0bc67166b66
 INPUT tests/test_economics.py 6419047a0f14296acd5fb8152e819504d377f26e0d32e43d7692c1f573cd0ef9
-INPUT tests/test_experiment.py 8e5abeea1b7e29d75c0475d1197f580713070c77a97b568ac3dcef1b3ce610ce
+INPUT tests/test_experiment.py 2ee3ee17fc8750de2770baf5ca7551dc73bad656d202f3f1fc4dfe439a41fae1
 INPUT tests/test_fast.py 6a05c7310c6a089a3abc1908a2386310f44ac813a533426087e331500d29bde1
 INPUT tests/test_forecast.py 9171bf35c5db98f3a2f446d5102c0cd4862f6df9ffdbd974f8c133d1b2a36aed
 INPUT tests/test_release.py c97f75681e9aa55964b18e7b8463b28afa135a9e34874cd173fcf863ca61e98b
 INPUT tests/v11.csv dc7f6e7d77924ce6f1419d1598f9331b0c5cbad316de31a9e238853d6d8e4241
 INPUT tests/verify_answers.py a239d98f463914a4bbf20e9163bdd4fc388ec57f6986fa0cde42470b82ffb328
-INPUT dashboard/app.py 54a83ba4db746eeb3c5fbe3a8bebc863123a997b35472fe7db08c03db1c68d36
-INPUT dashboard/app.py.in f79987f703d2a5d7b569d5b28ebc4bdeee42d2a2e9deb02702d3a03b3f4f66b1
-INPUT dashboard/Ask_Zippto.html d685c58e9d8c1b080563cfd1876a141888e72dff92eff12c6eeeb9f45ce609e2
+INPUT dashboard/app.py 9fc5e527821d00d718b188d86ad6fff908d14d91950dccfd80acc8a189c8d781
+INPUT dashboard/app.py.in 92aa196e0d2ea49c62cec8cf9439f9d0c75ba94bbddcefc307f438598fe2ca83
+INPUT dashboard/Ask_Zippto.html 31e270e07d8ee40d3e1a804098149dce4dcdbc8e2442b42e44f36d1124f15839
 INPUT dashboard/assistant_engine.py aa704421068099213f072dcd4881f4c654ac590f4f63357d19f892194b670fcd
 INPUT dashboard/bonus.py.in 929a8e8ddaf0d4024b904478628956a5a984320bdb2011e5013830cbc4e276d9
 INPUT dashboard/build.mjs e94195051dbe9f89c168c97d798d55206f556c1b41d7410371dc52f77cbf885f
 INPUT dashboard/charts.js dc343ac1351a238183d0e191ab9c899e92bf6526691e82cd11b13e03f3e3128f
-INPUT dashboard/chat_app.py e2cd1f19c677e7e56653373e3bfc57b691bd52d92faa9c9f1a293137a57bb0a1
+INPUT dashboard/chat_app.py d405031f5effc68d7541dcf4cb9f0d76807079190d02f3920745d8847f7ab990
 INPUT dashboard/chat_view.py.in 9c77ecf5874a8e163007a6f79134929707a907b2ce53210d93d9251699150816
 INPUT dashboard/fast.html 4d8fcb1deeb88adef922984ddb6f7ab4bb17c4d7647f1a2151a991dc9b50a273
 INPUT dashboard/index.html 872fc99391952f7a5f96226485b7303dcf43c4bf2f092422d82833fc29a56eb1
 INPUT dashboard/local-chat.js c4ae15762e7574448ee07ef2e0628feec5eaa200bea6335045e42c1981c38899
 INPUT dashboard/math.js 94168be71921f5ac28321e2bcae654ebe7fa68f6b128cd3e13071dd61ef73ef0
-INPUT dashboard/overview.html a23f028e75c442b28ad060f0b6f1c128a4ab35d817c6761903b1187e9c92828a
-INPUT dashboard/release.py 3aaf627b80ca0090063ebc5bf1d18f51baebd29916298f3f4be9c5db08531cc1
+INPUT dashboard/overview.html a529abcdf84367debbe6508a5813ed4cc949bcf00f4e2205120c9664e3a21338
+INPUT dashboard/release.py 4433b41feae7e85a8df5eb7699612ca323410a8995df53bab420cf4a4553ac6f
 INPUT dashboard/requirements.txt bb7ea6ed70276c1b125d33da7ea64a94d17c41e5c7c33d4d88b7ce760c710567
 INPUT dashboard/segments.py.in 6682ae0c774c6efaf41b96902ca051004a10d8ce3685d311808ec9dce29c1328
-INPUT dashboard/snapshot.json ea7e434f6c22f27b86c60d58fc72bae7120efd2b79fdceeb7f8deecccff77c34
+INPUT dashboard/snapshot.json 5494bfb0dad2b160978e70161cd0a413f2014ccb282bd4e7a7a03ee5ab6161d6
 INPUT dashboard/ui.js 61d7a439bf652bedbe4efeabff4d3c91722a09278462b496337a227113e3ad5c
-INPUT dashboard/views.js e75220e72ceb48f37a7be04e2f52cff896c08c5a7beed4711a478e79c9c8f2b7
+INPUT dashboard/views.js 2bcf2139dd1b811366f1b071d7e194cc6e1baf6176a84178771f0dbc6ff069c1
 Tracked paths under data/ at run time = 0

@@ -65,3 +65,9 @@ Ask “Night orders in Mumbai”, then “And Hyderabad?” (5,061). Ask “Q6�
 **Why keep two experiment views?** With the default night window, Control shows 13,589 orders and Free delivery shows 15,754. The order breakdown retains each order’s original allocation of store costs. Filtering must never charge the full nightly bill to each group. Coverage counts overlap across groups. Use the Fee experiment tab to estimate effects per assigned user with all 42,000 assignments, including non-buyers. Chat scopes come from the user's question and do not inherit operational filters.
 
 **How were the new controls checked?** Three geographic and time selections × five window settings × three group settings gave 45 comparisons against separate DuckDB queries. Both buyer counts, deliveries, GMV and contribution were checked. The automated Streamlit test also exercises empty hours, assignment changes and store selection.
+
+## Did free delivery increase basket size?
+
+The ₹46.57 increase in night GMV per assigned user combines order frequency and basket size. AOV isolates the average order. Divide total night GMV by the number of night orders in each arm. The unrounded estimates differ by ₹0.99 (95% CI −₹4.21 to ₹6.19, p=0.708). Treating every order as independent would ignore repeat buyers. The delta method computes each assigned customer's residual GMV minus arm AOV times their orders, divided by mean orders per assignee. Sum the two arm variances of the mean and take the square root for the standard error. A separate covariance calculation checks it.
+
+Conversion increased by 0.35 percentage points (95% CI −0.43 to +1.14, p=0.377). Both intervals include zero. The order lift is consistent with greater frequency, but the mix of buyers could change. The clearest commercial result is the ₹12.48 loss in incremental night contribution per assigned user. Page 8 of the report compares all five outcomes.
