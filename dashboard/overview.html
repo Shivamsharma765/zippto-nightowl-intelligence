@@ -13,7 +13,7 @@ a,select,.toggle{border-radius:10px;background:#151515;border:1px solid #353535;
 a.primary{background:#e40036;color:white;border:0;padding:12px 19px}a.primary:hover{background:#ff1749}a.primary span{margin-left:12px}
 :focus-visible{outline:2px solid #ff567a;outline-offset:3px}
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:46px 0 40px}
-.art{position:absolute;right:0;top:50%;width:45%;transform:translateY(-50%);z-index:-1}
+.art{position:absolute;right:0;top:50%;width:42%;max-height:98%;transform:translateY(-50%);z-index:-1}
 small{letter-spacing:2px;font-size:11px;text-transform:uppercase;font-weight:700;color:var(--silver)}
 small:before{content:'';display:inline-block;width:7px;height:7px;margin:0 10px 1px 0;background:var(--laser);border-radius:50%;box-shadow:0 0 13px #ff1749}
 h1{font-size:clamp(42px,5.8vw,82px);line-height:1.07;letter-spacing:-.065em;margin:16px 0}h1 span{color:#ff365c}
@@ -33,7 +33,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:#aaa}
 @keyframes pulse{50%{opacity:.45}}
 @media(prefers-reduced-motion:no-preference){main{animation:enter .35s ease-out}.orbit{animation:pulse 5s ease-in-out infinite}article{transition:border-color .25s}article:hover{border-color:#494949}}
 @media(max-width:850px){.kpis{grid-template-columns:1fr 1fr}.panels{grid-template-columns:1fr}.hero p{font-size:14px}.actions{gap:6px}strong{font-size:26px}}
-@media(max-width:620px){header{height:68px}.brand{gap:6px;font-size:17px}.brand span,.actions a:not(.primary){display:none}.hero{padding:30px 0 23px}.hero p{max-width:100%;font-size:13px}.art{width:58%;right:-16%;top:42%;opacity:.62}h1{font-size:clamp(32px,8.4vw,46px)}.kpis,.panels{gap:9px}.filter{gap:6px}.toggle button{padding:7px 11px}select{padding:10px;min-width:0}strong{font-size:clamp(17px,5vw,24px)}article p{font-size:12px}article{padding:14px}.row,footer{flex-wrap:wrap}.bars button{gap:6px}a.primary{padding:11px 13px}small{font-size:10px;letter-spacing:1px}}
+@media(max-width:620px){header{height:68px}.brand{gap:6px;font-size:17px}.brand span,.actions a:not(.primary){display:none}.hero{padding:30px 0 23px}.hero p{max-width:100%;font-size:13px}.art{position:relative;display:block;width:78%;max-width:255px;right:auto;top:auto;transform:none;margin:auto}h1{font-size:clamp(32px,8.4vw,46px)}.kpis,.panels{gap:9px}.filter{gap:6px}.toggle button{padding:7px 11px}select{padding:10px;min-width:0}strong{font-size:clamp(17px,5vw,24px)}article p{font-size:12px}article{padding:14px}.row,footer{flex-wrap:wrap}.bars button{gap:6px}a.primary{padding:11px 13px}small{font-size:10px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:850px){.kpis{grid-template-columns:1fr 1fr}}
 </style></head>
@@ -41,16 +41,46 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:#aaa}
 <nav class="actions"><a href="https://github.com/Shivamsharma765/zippto-nightowl-intelligence/blob/main/reports/Zippto_CFO_memo.pdf">CFO memo</a><a class="primary" href="./explore.html">Full dashboard <span>↗</span></a></nav></header>
 <main>
 <section class="hero">
-<svg viewBox="0 0 510 330" class="art" aria-hidden="true">
-<defs><radialGradient id="a"><stop stop-color="#ed003e" stop-opacity=".7"/><stop offset="1" stop-color="#ab0027" stop-opacity="0"/></radialGradient>
-<radialGradient id="b" cx=".31" cy=".32" r=".7"><stop stop-color="#070707"/><stop offset=".78" stop-color="#121212"/><stop offset=".93" stop-color="#5f1926"/><stop offset="1" stop-color="#ff1749"/></radialGradient>
-<linearGradient id="c" x2="1" y2=".45"><stop stop-color="#fff"/><stop offset=".46" stop-color="#CDCBCA"/><stop offset=".74" stop-color="#191919"/><stop offset="1" stop-color="#ff1749"/></linearGradient></defs>
-<circle cx="260" cy="165" r="165" fill="url(#a)"/>
-<g transform="rotate(-18 260 165)" fill="none" stroke="url(#c)">
-<g class="orbit" opacity=".7"><ellipse cx="260" cy="165" rx="244" ry="65"/><ellipse cx="260" cy="165" rx="216" ry="54"/><ellipse cx="260" cy="165" rx="183" ry="43"/></g>
-<circle cx="260" cy="165" r="105" fill="url(#b)" stroke-width="2"/>
-<path d="M16 165a244 65 0 0 0 488 0M44 165a216 54 0 0 0 432 0M77 165a183 43 0 0 0 366 0" opacity=".86"/>
-<circle cx="103" cy="215" r="5" fill="#ff1749" stroke="none"/></g></svg>
+<svg viewBox="0 0 510 330" class="art" role="img" aria-label="Helmeted Zippto courier carrying a delivery backpack on a crimson electric scooter">
+<defs>
+<linearGradient id="paint" x2=".35" y2="1"><stop stop-color="#ff8698"/><stop offset=".18" stop-color="#ff1649"/><stop offset=".67" stop-color="#bc002b"/><stop offset="1" stop-color="#420017"/></linearGradient>
+<linearGradient id="carbon" x2=".2" y2="1"><stop stop-color="#828187"/><stop offset=".28" stop-color="#29282e"/><stop offset="1" stop-color="#050508"/></linearGradient>
+<linearGradient id="steel" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#97959b"/><stop offset="1" stop-color="#27252a"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#df0036" stop-opacity=".58"/><stop offset="1" stop-color="#ff0038" stop-opacity="0"/></radialGradient>
+<g id="zip-mark"><path fill="#ff1749" d="M1 5L20 13 39 5 35 25 20 37 5 25Z"/><path fill="#080808" d="M6 14L18 19 16 24 10 23ZM34 14L22 19 24 24 30 23Z"/></g>
+<g id="tyre"><circle r="42" fill="#0b0a0f" stroke="url(#steel)" stroke-width="2"/><circle r="29" stroke="#ed1644" stroke-width="2"/><circle r="23" stroke="url(#carbon)" stroke-width="7"/><path d="M-22 0H22M-11-19L11 19M-11 19L11-19" stroke="url(#steel)" stroke-width="6"/><circle r="10" fill="url(#steel)"/><circle r="5" fill="#16141a"/></g>
+</defs>
+<ellipse cx="273" cy="168" rx="234" ry="169" fill="url(#halo)"/>
+<ellipse cx="274" cy="304" rx="210" ry="13" fill="url(#halo)"/>
+<path stroke="#ff1749" d="M76 303H461M17 221H152M62 231H118M35 143H137M79 134H146M75 288H120" opacity=".65"/>
+<path stroke="#cdcbca" d="M72 178H150M30 264H117M359 310H431" opacity=".6"/>
+<use href="#tyre" x="161" y="258"/><use href="#tyre" x="389" y="258"/>
+<path d="M148 242L221 236 232 266 151 271Q129 260 148 242" fill="url(#carbon)" stroke="#888"/><circle cx="161" cy="258" r="7" fill="url(#steel)"/>
+<path d="M351 171L389 258" stroke="url(#steel)" stroke-width="12"/>
+<path d="M341 245Q361 190 419 220L436 239Q389 207 341 245" fill="url(#paint)"/>
+<path d="M108 208Q134 171 226 186L265 233H310Q343 193 327 146L355 143Q387 172 383 204Q353 211 333 258H236L207 230H114Z" fill="url(#paint)" stroke="#ff5571"/>
+<path d="M111 219Q134 195 211 199L244 239H330L321 252H238L206 229H110Z" fill="url(#carbon)"/>
+<path d="M119 190L108 207H132L145 191" fill="#ff3857" stroke="#ffbdbd"/>
+<use href="#zip-mark" transform="translate(158 199) scale(.78)"/>
+<path d="M137 183Q131 168 153 168H247Q264 172 254 188H146Z" fill="url(#carbon)" stroke="#777"/>
+<path d="M216 134L293 159Q311 165 299 188L282 219 258 214 265 187 213 180Q181 177 190 149Z" fill="url(#carbon)" stroke="#73656a"/>
+<path d="M258 211L282 215 304 226 303 233H252Z" fill="#17161b" stroke="#cecbca"/>
+<path d="M330 143L320 106 305 99" fill="none" stroke="#cdcbca" stroke-width="3"/><ellipse cx="309" cy="98" rx="12" ry="7" fill="url(#carbon)" stroke="#aaa"/>
+<path d="M315 139L345 123 368 125 375 150 331 153Z" fill="url(#paint)"/>
+<path d="M367 127L372 146 351 144 350 132Z" fill="white"/><path d="M371 145L505 185V93L367 127" fill="#fff" opacity=".055"/>
+<path d="M188 151Q192 103 226 75L261 87 246 155Q222 147 188 151" fill="url(#paint)" stroke="#fa5c76"/>
+<path d="M211 144Q213 66 249 91L254 118" fill="none" stroke="#161519" stroke-width="10"/>
+<g transform="translate(139 59) rotate(10)">
+<rect width="78" height="96" rx="9" fill="url(#paint)" stroke="#ff7388"/>
+<path d="M10 5H62V91H10Z" fill="#100e14"/><path d="M0 18H78M0 78H78" stroke="#cdcbca" stroke-width="3"/>
+<use href="#zip-mark" x="16" y="21"/><text x="36" y="71" font-family="Arial,sans-serif" font-weight="bold" font-size="15" text-anchor="middle" fill="white">Zippto</text></g>
+<path d="M247 101L274 137 321 140" stroke="#141218" stroke-width="29" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M247 101L274 133 309 137" stroke="url(#paint)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M289 124L287 146" stroke="#cdcbca" stroke-width="5"/>
+<path d="M226 71Q211 23 258 21Q289 21 293 59L282 88 262 93Z" fill="url(#carbon)" stroke="#cdcbca"/>
+<path d="M223 54Q219 23 261 21L275 26Q237 26 230 67Z" fill="url(#paint)"/>
+<path d="M253 50L293 42 297 65 267 71Z" fill="#09080c" stroke="#ff3759"/><path d="M264 53L289 47 291 57Z" fill="url(#steel)"/><circle cx="245" cy="58" r="6" fill="url(#steel)"/>
+</svg>
 <small>Operating review · 28 Sep – 22 Nov 2026</small>
 <h1 id="heading">Night delivery<br><span>−₹21.52</span> per order</h1>
 <p id="summary"></p></section>

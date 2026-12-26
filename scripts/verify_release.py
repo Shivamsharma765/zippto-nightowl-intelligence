@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix='nightowl-') as tmp:
             from pypdf import PdfReader
             def contents(f):
                 return [page.extract_text() for page in PdfReader(f).pages]
-            expected=7 if p.name=='Zippto_Full_Report.pdf' else 1
+            expected=8 if p.name=='Zippto_Full_Report.pdf' else 1
             ok=contents(p)==contents(dst) and len(contents(p))==expected
             for pdf in [p,dst]:
                 assert any(a.get_object().get('/A',{}).get('/URI')=='https://zippto-nightowl-intelligence.vercel.app/' for a in PdfReader(pdf).pages[0]['/Annots'])

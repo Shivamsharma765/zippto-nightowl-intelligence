@@ -91,7 +91,20 @@ x['late_minus_early']=x['later']-x['early']
 x['second_half_minus_first']=weeks[:,4:].mean(1)-weeks[:,:4].mean(1)
 x['weekly_slope']=weeks@(np.arange(8)-3.5)/42
 metrics='orders buyer gmv discounts refunds merchandise fees fulfillment night_cm night_reverse night_full day_orders day_cm all_cm all_reverse all_full early later late_minus_early second_half_minus_first weekly_slope'.split()
-save('effects',header,[compare(k) for k in metrics])
+# Ratio of arm totals. Use customer-level influence scores for clustered orders.
+def order_value(mask):
+    orders=x['orders'][mask].astype(float)
+    gross=x['gmv'][mask].astype(float)
+    estimate=gross.sum()/orders.sum()
+    influence=(gross-estimate*orders)/orders.mean()
+    return estimate,influence.var(ddof=1)/len(orders)
+avc,vc=order_value(~T)
+avf,vf=order_value(T)
+gap=avf-avc
+avse=np.sqrt(vc+vf)
+half=stats.norm.ppf(.975)*avse
+aov_row=['aov',avc,avf,gap,gap-half,gap+half,2*stats.norm.sf(abs(gap/avse))]
+save('effects',header,[compare(k) for k in metrics]+[aov_row])
 keys=[f'w{i}' for i in range(1,9)]
 weekly=[compare(k) for k in keys]
 save('weekly',header+' holm_p lift_pct low_pct high_pct control_orders free_orders',

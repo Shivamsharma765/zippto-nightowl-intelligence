@@ -13,7 +13,7 @@ class Experiment(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         arms={r['customer_id']:r['experiment_group'] for r in read('data/raw/experiment_assignment')}
-        users={k:[0.]*10 for k in arms}
+        users={k:[0.]*11 for k in arms}
         rates={int(r['hour']):float(r['rider_cost_per_order']) for r in read('data/raw/cost_rider_by_hour')}
         seen=set()
         for r in read('data/raw/orders'):
@@ -30,6 +30,7 @@ class Experiment(unittest.TestCase):
             cm=.22*(float(r['gmv'])-float(r['discount']))+float(r['delivery_fee'])-rates[dt.hour]-7
             if dt.hour<4:
                 u[w]+=1
+                u[10]+=float(r['gmv'])
                 u[8]+=cm
             u[9]+=cm
         cls.groups=[[v for k,v in users.items() if arms[k]==a] for a in ('control','free_delivery')]
@@ -59,6 +60,22 @@ class Experiment(unittest.TestCase):
             self.assertEqual(len(g),int(r['assigned']))
             self.assertEqual(sum(sum(v[:8])==0 for v in g),int(r['zero_night']))
             self.assertEqual(int(r['zero_night'])+int(r['buyers']),len(g))
+    def test_clustered_aov(self):
+        from scipy.stats import norm
+        r=self.effects['aov']
+        variance=0
+        for arm,group in zip(['control','free_delivery'],self.groups):
+            n=[sum(u[:8]) for u in group]
+            g=[u[10] for u in group]
+            avg=sum(g)/sum(n)
+            self.assertAlmostEqual(avg,float(r[arm]),places=6)
+            variance+=(statistics.variance(g)+avg**2*statistics.variance(n)-2*avg*statistics.covariance(g,n))/(len(n)*statistics.mean(n)**2)
+        d=float(r['free_delivery'])-float(r['control'])
+        self.assertAlmostEqual(float(r['difference']),d,places=6)
+        for name,sign in [('low95',-1),('high95',1)]:
+            self.assertAlmostEqual(float(r[name]),d+sign*norm.ppf(.975)*math.sqrt(variance),places=6)
+        self.assertAlmostEqual(float(r['p']),2*norm.sf(abs(d)/math.sqrt(variance)),places=6)
+
     def test_bridge(self):
         d=lambda k:float(self.effects[k]['difference'])
         self.assertAlmostEqual(d('merchandise')+d('fees')-d('fulfillment'),d('night_cm'))

@@ -353,6 +353,7 @@ if page=="Fee experiment":
     hero("FREE DELIVERY   /   8-WEEK EXPERIMENT","More orders, less contribution",
          "Free delivery increased night orders by 14.85% but reduced night contribution by ₹12.48 per assigned customer.")
     metrics([("Control orders / user","0.6501"),("Free orders / user","0.7467"),("Lift · 95% CI","10.09–19.83%"),("Combined CM change","−₹7.47")])
+    st.write("Night conversion rose from 21.18% to 21.53% (+0.35 percentage points, 95% CI −0.43 to +1.14, p=0.377). Night AOV changed from ₹474.54 to ₹475.54 (+₹0.99 before rounding, 95% CI −₹4.21 to +₹6.19, p=0.708). Neither change is statistically clear.")
     st.subheader("The early lift faded")
     st.caption("Relative lift in night orders per assigned customer. Shading shows individual 95% intervals.")
     x=[dates(i) for i in range(1,9)]

@@ -40,7 +40,7 @@ def page(n,title):
     text(36,81,title,22,'B')
     box(36,798,523,1,'#D7E3E6')
     text(36,818,'Zippto v1.1    /    Placement time in IST    /    Money in INR',9,'R',grey)
-    text(516,818,f'{n:02}   /   07',9,'B',teal)
+    text(516,818,f'{n:02}   /   08',9,'B',teal)
 def code(y,sql):
     lines=sql.splitlines()
     size=min(9.3,500/max(fm.stringWidth(l,'M',1) for l in lines))
@@ -110,17 +110,46 @@ for group,title in enumerate(['Order volume and net sales','Basket size, service
         y=code(y,blocks[i])+25
     assert y-25<790,(group,y)
     c.showPage()
+import csv, duckdb
+page(8,'Where the margin goes')
+y=para(108,'Since launch • INR per order, except order counts. Revenue is 22% of discounted GMV plus delivery fees. Subtract rider, packaging and allocated store costs for contribution (CM).')
+detail=duckdb.sql(Path('scripts/hour_city.sql').read_text(encoding='utf8')).fetchall()
+assert sum(r[2] for r in detail)==173726
+assert abs(sum(r[2]*r[-1] for r in detail if r[1]=='00–03')+631513.43)<.01
+with (root/'hour_city.csv').open('w',newline='',encoding='utf8') as f:
+    out=csv.writer(f)
+    out.writerow('city hours_ist orders gmv discount fee revenue rider packaging store cm'.split())
+    out.writerows(detail)
+rows=[['City','IST','Orders','GMV','Disc.','Fee','Rev.','Rider','Pack','Store','CM']]
+for city,h,n,*values in detail:
+    rows.append([city,h,f'{n:,}',*[f'{v:.2f}' for v in values]])
+y=table(y+6,rows,7.6)
+y=para(y+16,'Night means 00–03 IST. The 22–23 band belongs to daytime under the brief. No orders occurred at 04–05, so margin per order there is undefined. Values are rounded independently.',9)
+text(36,y+18,'Free delivery versus control',13,'B',teal)
+effects={r['metric']:r for r in csv.DictReader((root/'experiment/effects.csv').open())}
+rows=[['Outcome','Control','Free','Change','95% CI for change','p']]
+for key,label in [('buyer','Night buyers (%)'),('orders','Night orders / user'),('aov','Night AOV'),('night_cm','Night CM / user'),('all_cm','All-hours CM / user')]:
+    r=effects[key]
+    a,b,d,l,h=[float(r[k])*(100 if key=='buyer' else 1) for k in ['control','free_delivery','difference','low95','high95']]
+    pv=float(r['p'])
+    digits=4 if key=='orders' else 2
+    rows.append([label,f'{a:.{digits}f}',f'{b:.{digits}f}',f'{d:+.{digits}f}',f'{l:.{digits}f} to {h:.{digits}f}','<0.001' if pv<.001 else f'{pv:.3f}'])
+y=table(y+29,rows,8.6)
+y=para(y+17,'Conversion change is in percentage points. Per-user measures include all assigned customers, even those with no purchases. Incremental CM excludes shared fixed store costs. Intervals are pointwise.',9)
+y=para(y+5,'AOV divides night GMV by night orders. The delta method groups orders by customer to account for repeat purchases. Buyer mix can change. Neither conversion nor AOV shows a clear lift at 5%.',9)
+assert y<790,y
+c.showPage()
 c.save()
 memo=PdfReader(root/'Zippto_CFO_memo.pdf')
 writer=PdfWriter()
 writer.append(memo); writer.append(PdfReader(buf))
 writer.add_metadata({'/Title':'Zippto Night Owl | CFO memo and 12 business questions','/Author':'Zippto analytics'})
-for i,title in enumerate(['CFO decision memo','M1, M4 and M7','Answer index and SQL setup','Q01 – Q03','Q04 – Q06','Q07 – Q09','Q10 – Q12']):
+for i,title in enumerate(['CFO decision memo','M1, M4 and M7','Answer index and SQL setup','Q01 – Q03','Q04 – Q06','Q07 – Q09','Q10 – Q12','Margin and experiment detail']):
     writer.add_outline_item(title=title,page_number=i)
 dest=root/'Zippto_Full_Report.pdf'
 writer.write(dest)
 doc=PdfReader(dest)
-assert len(doc.pages)==7 and doc.pages[0].extract_text()==memo.pages[0].extract_text()
+assert len(doc.pages)==8 and doc.pages[0].extract_text()==memo.pages[0].extract_text()
 compact=lambda s:''.join(s.split())
 for i,sql in enumerate(blocks):
     content=compact(doc.pages[2 if i==0 else 3+(i-1)//3].extract_text())
@@ -129,4 +158,4 @@ for i,sql in enumerate(blocks):
         assert compact(questions[i-1]) in content,i
         for cell in re.split(r' / |, (?=[a-z_]+=)',records[i-1]['answer']):
             assert compact(cell.split('=',1)[-1]) in content,cell
-print('Validated seven pages, original memo, 12 questions, result values and 13 SQL blocks.')
+print('Validated eight pages, original memo, 12 questions, result values and 13 SQL blocks.')
