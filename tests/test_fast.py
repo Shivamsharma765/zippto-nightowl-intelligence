@@ -39,3 +39,8 @@ for city,store,start,end in [('All cities','All stores',1,8),('Mumbai','All stor
               [start,end,lo,hi,city,city,store,store,arm,arm]).fetchone()
             checks.append([dict(city=city,store=store,start=start,end=end,hour=hour,arm=arm,band='Night' if lo==0 else 'Day'),list(map(float,result))])
 subprocess.run(['node','tests/fast.mjs'],input=json.dumps([cases,checks]),text=True,check=True)
+
+landing = Path('dist/index.html').read_text(encoding='utf8')
+assert '<section id="overview">' in landing and 'data-mode="overview" aria-pressed="true"' in landing
+assert all(f'<section id="{mode}" hidden>' in landing for mode in ('analytics', 'python'))
+print('Overview is the initial view. Dashboard and Streamlit start hidden.')
