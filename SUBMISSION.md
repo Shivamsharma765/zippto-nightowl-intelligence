@@ -1,6 +1,6 @@
 # Zippto Night Owl | AccioJob India AI Open
 
-**[Open Zippto Night Owl](https://zippto-nightowl-intelligence.vercel.app/)** · Dashboard opens first. Select Overview for the executive summary or Streamlit for the Python workspace on the same page.
+**[Open Zippto Night Owl](https://zippto-nightowl-intelligence.vercel.app/)** · Overview opens first with the executive summary. Select Dashboard for interactive charts and filters or Streamlit for the Python workspace on the same page.
 **[Report link · Complete eight-page PDF](reports/Zippto_Full_Report.pdf)** · CFO memo, 12 answers with SQL, data quality, experiment and AI judgment. Page 8 adds [city and hour economics](reports/hour_city.csv) and five experiment outcomes.
 
 [Source and history](https://github.com/Shivamsharma765/zippto-nightowl-intelligence) · [CFO memo](reports/Zippto_CFO_memo.pdf) · [Walkthrough](docs/final_walkthrough.md)
