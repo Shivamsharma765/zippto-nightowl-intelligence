@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory(prefix='nightowl-') as tmp:
     log.append('Node '+subprocess.check_output(['node','-v'],text=True).strip())
     for file in ['scripts/build.py','scripts/answers.py','scripts/experiment.py',
                  'tests/test_experiment.py','tests/replay_denominator.py',
-                 'scripts/package_dashboard.py','tests/test_dashboard.py','scripts/cfo.py',
+                 'scripts/package_dashboard.py','tests/test_dashboard.py','scripts/cfo.py','scripts/full_report.py',
                  'scripts/daytime.py','tests/test_daytime.py','scripts/daytime_report.py',
                  'scripts/forecast.py','tests/test_forecast.py','scripts/forecast_report.py',
                  'scripts/package_chat.py','tests/test_chat.py','scripts/chat_examples.py',
@@ -62,10 +62,11 @@ with tempfile.TemporaryDirectory(prefix='nightowl-') as tmp:
             from pypdf import PdfReader
             def contents(f):
                 return [page.extract_text() for page in PdfReader(f).pages]
-            ok=contents(p)==contents(dst) and len(contents(p))==1
+            expected=7 if p.name=='Zippto_Full_Report.pdf' else 1
+            ok=contents(p)==contents(dst) and len(contents(p))==expected
             for pdf in [p,dst]:
                 assert any(a.get_object().get('/A',{}).get('/URI')=='https://zippto-nightowl-intelligence.vercel.app/explore.html' for a in PdfReader(pdf).pages[0]['/Annots'])
-            method='one-page text and Vercel link'
+            method=f'{expected}-page text and Vercel link'
         else:
             ok=p.read_text(encoding='utf-8-sig')==dst.read_text(encoding='utf-8-sig')
             method='text, normalized newlines/BOM'

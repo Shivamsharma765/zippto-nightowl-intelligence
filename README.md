@@ -2,7 +2,7 @@
 
 [Hosted Streamlit dashboard](https://zippto-nightowl-intelligence.vercel.app/streamlit.html) · All six views, filters, drill-downs and Plotly charts.<br>
 [Fast Vercel dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html) · Same validated results with no Python startup.<br>
-[CFO report](reports/Zippto_CFO_memo.pdf) · Night deliveries lost ₹21.52 per order. Keep the ₹25 fee and pause expansion.
+**[Report link · Complete seven-page PDF](reports/Zippto_Full_Report.pdf)** · CFO memo, 12 answers with SQL, data quality, experiment and AI judgment.
 
 [Live dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html) · [Submission and rubric](SUBMISSION.md) · [CFO memo](reports/Zippto_CFO_memo.pdf) · [Walkthrough](docs/final_walkthrough.md) · [Test evidence](reports/release_evidence.txt)
 
@@ -31,7 +31,7 @@ The default route renders interactive SVG charts, filters and local TF-IDF chat 
 
 ## Release verification
 
-34 Python tests passed. All 12 SQL answers matched independent calculations and all 52 rebuilt outputs matched. The fast client passed 449 prompt checks plus suggestions, follow-ups and 30 contribution comparisons and 45 independent M5 filter checks. See [recorded results](reports/release_evidence.txt).
+34 Python tests passed. All 12 SQL answers matched independent calculations and all 53 rebuilt outputs matched. The fast client passed 449 prompt checks plus suggestions, follow-ups and 30 contribution comparisons and 45 independent M5 filter checks. See [recorded results](reports/release_evidence.txt).
 
 ## Reproduce the dashboard
 

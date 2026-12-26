@@ -2,7 +2,7 @@
 
 [Hosted Streamlit dashboard](https://zippto-nightowl-intelligence.vercel.app/streamlit.html) · All six views, filters, drill-downs and Plotly charts.<br>
 [Fast Vercel dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html) · Same validated results with no Python startup.<br>
-[CFO report](reports/Zippto_CFO_memo.pdf) · Night deliveries lost ₹21.52 per order. Keep the ₹25 fee and pause expansion.
+**[Report link · Complete seven-page PDF](reports/Zippto_Full_Report.pdf)** · CFO memo, 12 answers with SQL, data quality, experiment and AI judgment.
 
 [Open the six-view dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html) · [Source and history](https://github.com/Shivamsharma765/zippto-nightowl-intelligence) · [CFO memo](reports/Zippto_CFO_memo.pdf) · [Walkthrough](docs/final_walkthrough.md)
 
@@ -38,7 +38,7 @@ These are available marks, not a score. The chatbot uses local TF-IDF retrieval,
 |Forecast|Five tests passed. Compare five models and show both prediction levels and fixed-cost sensitivity. Only two overlapping full backtest windows were available.|
 |Chat|Seven Python tests and 449 browser logic prompt checks passed, plus suggestions and follow-ups. The chatbot uses retrieval and scoped arithmetic. Confirm whether the portal requires a generative model.|
 
-The [clean rebuild](reports/release_evidence.txt) passed 34 Python tests including one integrated journey, additional dashboard smoke checks and 52 output comparisons. Prompt and scenario checks are separate from that test count. See the [performance evidence](reports/vercel_check.txt) for network measurements.
+The [clean rebuild](reports/release_evidence.txt) passed 34 Python tests including one integrated journey, additional dashboard smoke checks and 53 output comparisons. Prompt and scenario checks are separate from that test count. See the [performance evidence](reports/vercel_check.txt) for network measurements.
 
 ## Delivery
 

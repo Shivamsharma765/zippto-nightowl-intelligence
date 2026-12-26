@@ -40,7 +40,7 @@ Ask “Night orders in Mumbai”, then “And Hyderabad?” (5,061). Ask “Q6�
 
 ## 6. Explain the Vercel release
 
-**Where is the report?** Open the [one-page CFO decision](../reports/Zippto_CFO_memo.pdf). Its Dashboard link opens [the six-view Vercel app](https://zippto-nightowl-intelligence.vercel.app/explore.html). The [overview](https://zippto-nightowl-intelligence.vercel.app/) is a separate summary.
+**Where is the report?** Use the [combined PDF](../reports/Zippto_Full_Report.pdf). Page 1 is the original CFO memo. Page 2 covers M1, M4 and M7. Page 3 indexes the answers and gives the shared DuckDB setup. Pages 4–7 pair all 12 questions with their tables, methods and SQL. Its Dashboard link opens [the six-view Vercel app](https://zippto-nightowl-intelligence.vercel.app/explore.html). The [overview](https://zippto-nightowl-intelligence.vercel.app/) is a separate summary.
 
 **What changed?** The earlier browser build downloaded a Python runtime and loaded Streamlit and Plotly before displaying results. Python still cleans the orders, runs the statistical analysis and creates the verified reference release. The new page embeds 352 base summaries, 1,152 hour and assignment aggregates, and distinct buyer counts for 36 contiguous week ranges. JavaScript draws the charts and recalculates filtered results locally. Plotly downloads when I expand a chart. The Streamlit version remains available from the footer.
 
