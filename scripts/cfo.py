@@ -87,10 +87,12 @@ assert para(763,'Refund liability remains open. Deducting 22% of refunds raises 
 rule(803)
 line(36,820,'Source   Zippto v1.1  /  Delivered orders, cost sheet and fee experiment  /  Contribution excludes unlisted overhead.',8,'R',grey)
 line(559,820,'Dashboard',8,'B',teal,True)
-p.linkURL('https://zippto-night-owl-765.noisybrass256.chatgpt.site/',(510,H-825,560,H-809))
+p.linkURL('https://zippto-nightowl-intelligence.vercel.app/explore.html',(510,H-825,560,H-809))
 p.showPage();p.save()
 doc=PdfReader(dest)
 assert len(doc.pages)==1
 for text in ['₹21.52','Gurugram','14.85%','₹10.11 lakh']:
     assert text in doc.pages[0].extract_text()
 
+
+assert any(a.get_object().get('/A',{}).get('/URI')=='https://zippto-nightowl-intelligence.vercel.app/explore.html' for a in doc.pages[0]['/Annots'])
