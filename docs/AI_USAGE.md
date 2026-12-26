@@ -16,7 +16,7 @@ The automated checks and both implementations were authored by Codex. Separate c
 |Build cleaned tables and explain refunds|[Order and cost transformations](../scripts/economics.sql) and [reconciliation](../tests/test_economics.py)|Who funds the merchandise refund?|
 |Answer all 12 questions|[SQL](../scripts/answers.sql) and a [second calculation from CSV](../tests/verify_answers.py)|Correct arithmetic still depends on the definitions.|
 |Test the experiment and incremental economics|[Customer-level SQL](../scripts/experiment.sql), [inference](../scripts/experiment.py) and [raw checks](../tests/test_experiment.py)|Target allocation and assignment generation are undocumented.|
-|Build and publicly deploy the dashboard|[Packaging](../scripts/package_dashboard.py), [app tests](../tests/test_dashboard.py) and [live app](https://zippto-nightowl-intelligence.vercel.app/explore.html)|A hosted snapshot requires regeneration after input changes.|
+|Build and publicly deploy the dashboard|[Packaging](../scripts/package_dashboard.py), [app tests](../tests/test_dashboard.py) and [live app](https://zippto-nightowl-intelligence.vercel.app/)|A hosted snapshot requires regeneration after input changes.|
 |Write the CFO recommendation|[One-page memo](../reports/Zippto_CFO_memo.pdf) and [rationale](cfo_walkthrough.md)|Which shifts can actually be removed without service harm?|
 |Document AI mistakes and prepare the walkthrough|[Replay](../tests/replay_denominator.py), [verification run](../reports/m7_evidence.txt) and [practice guide](walkthrough.md)|Understanding must be demonstrated by the participant.|
 

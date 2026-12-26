@@ -1,6 +1,6 @@
 # CFO walkthrough | Defending the recommendation
 
-[One-page decision memo](../reports/Zippto_CFO_memo.pdf) · [Interactive evidence](https://zippto-nightowl-intelligence.vercel.app/explore.html)
+[One-page decision memo](../reports/Zippto_CFO_memo.pdf) · [Interactive evidence](https://zippto-nightowl-intelligence.vercel.app/)
 
 ## Opening statement
 

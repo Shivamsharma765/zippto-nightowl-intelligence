@@ -1,6 +1,6 @@
 # Five-minute walkthrough and defence
 
-Use the [live app](https://zippto-nightowl-intelligence.vercel.app/explore.html) and keep the [memo](../reports/Zippto_CFO_memo.pdf) open. [Detailed Q&A](walkthrough.md) covers the first seven phases. The notes below tie the bonus features to the decision.
+Use the [live app](https://zippto-nightowl-intelligence.vercel.app/) and keep the [memo](../reports/Zippto_CFO_memo.pdf) open. [Detailed Q&A](walkthrough.md) covers the first seven phases. The notes below tie the bonus features to the decision.
 
 ## 1. Establish the loss
 
@@ -40,11 +40,11 @@ Ask “Night orders in Mumbai”, then “And Hyderabad?” (5,061). Ask “Q6�
 
 ## 6. Explain the Vercel release
 
-**Where is the report?** Use the [combined PDF](../reports/Zippto_Full_Report.pdf). Page 1 is the original CFO memo. Page 2 covers M1, M4 and M7. Page 3 indexes the answers and gives the shared DuckDB setup. Pages 4–7 pair all 12 questions with their tables, methods and SQL. Its Dashboard link opens [the six-view Vercel app](https://zippto-nightowl-intelligence.vercel.app/explore.html). The [overview](https://zippto-nightowl-intelligence.vercel.app/) is a separate summary.
+**Where is the report?** Use the [combined PDF](../reports/Zippto_Full_Report.pdf). Page 1 is the original CFO memo. Page 2 covers M1, M4 and M7. Page 3 indexes the answers and gives the shared DuckDB setup. Pages 4–7 pair all 12 questions with their tables, methods and SQL. Its Dashboard link opens [the six-view Vercel app](https://zippto-nightowl-intelligence.vercel.app/). Select Overview for the executive summary.
 
-**What changed?** The earlier browser build downloaded a Python runtime and loaded Streamlit and Plotly before displaying results. Python still cleans the orders, runs the statistical analysis and creates the verified reference release. The new page embeds 352 base summaries, 1,152 hour and assignment aggregates, and distinct buyer counts for 36 contiguous week ranges. JavaScript draws the charts and recalculates filtered results locally. Plotly downloads when I expand a chart. The Streamlit version remains available from the footer.
+**What changed?** The earlier browser build downloaded a Python runtime and loaded Streamlit and Plotly before displaying results. Python still cleans the orders, runs the statistical analysis and creates the verified reference release. The new page embeds 352 base summaries, 1,152 hour and assignment aggregates, and distinct buyer counts for 36 contiguous week ranges. JavaScript draws the charts and recalculates filtered results locally. Plotly downloads when I expand a chart. The Streamlit tab loads the Python application in the same page when selected.
 
-**How fast is it?** The latest three requests gave median transfer times of 0.475 seconds for the overview and 0.390 seconds for the dashboard. The dashboard transferred about 124 KB compressed. The samples measure HTTP downloads only. They cannot establish identical load times, a speedup factor or time to first interaction. The reliable improvement is that the initial view no longer waits for Python.
+**How fast is it?** The latest three downloads of the combined page had a median transfer time of 0.170 seconds. The compressed response was about 129 KB. The samples measure HTTP downloads only. They cannot establish identical load times, a speedup factor or time to first interaction. The reliable improvement is that the initial view no longer waits for Python.
 
 **How do I know the numbers survived the rewrite?** Show the [test results](../reports/release_evidence.txt). The tests compare 64 city, window and week combinations across six metrics with Python. They also check all 12 SQL answers, unsupported requests and follow-ups. Five geographical scopes times two windows times three refund assumptions give 30 contribution comparisons. These use shared underlying data, so the independent raw CSV checks for the original SQL are important.
 
@@ -54,7 +54,7 @@ Ask “Night orders in Mumbai”, then “And Hyderabad?” (5,061). Ask “Q6�
 
 ## 7. Defend the dashboard filters
 
-**Which URL should I submit?** For a form listing Streamlit as an approved platform use the [hosted Streamlit app](https://zippto-nightowl-intelligence.vercel.app/streamlit.html). It runs Streamlit in the browser via stlite. Include the [fast JavaScript client](https://zippto-nightowl-intelligence.vercel.app/explore.html) as a companion. Both use the same validated data. The first Streamlit load needs a Python download.
+**Which URL should I submit?** Use [the unified dashboard](https://zippto-nightowl-intelligence.vercel.app/). Start with the six JavaScript views and click Streamlit to show the actual Python application. Its first launch downloads Python through stlite. Each panel retains its own selections. Only the organizer can confirm eligibility of the hybrid presentation.
 
 **How do I verify my starting point?** Select all cities, all stores, Night, all groups, weeks 1–8 and Cost sheet. The 29,343 deliveries had gross merchandise value of ₹1,39,40,154.26. AOV divides this total by deliveries. Neither GMV nor repeat rate changes when switching refund conventions.
 

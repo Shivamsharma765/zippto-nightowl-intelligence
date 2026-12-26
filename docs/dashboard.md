@@ -2,9 +2,9 @@
 
 # Night Owl | Dashboard walkthrough
 
-[Open the public dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html)
+[Open the public dashboard](https://zippto-nightowl-intelligence.vercel.app/)
 
-[Hosted Streamlit version](https://zippto-nightowl-intelligence.vercel.app/streamlit.html) · [Hour bands, group filters and repeat-rate definitions](final_walkthrough.md#7-defend-the-dashboard-filters)
+Choose Streamlit in the top navigation. [Hour bands, group filters and repeat-rate definitions](final_walkthrough.md#7-defend-the-dashboard-filters)
 
 ## A two-minute demonstration
 
