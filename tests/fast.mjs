@@ -4,9 +4,16 @@ const read=path=>fs.readFileSync(path,'utf8')
 const D=JSON.parse(read('dashboard/snapshot.json'))
 const html=read('dist/explore.html')
 new Function(html.split('<script>')[1].split('</script>')[0])
-const {ask,rows,sum}=new Function('D',read('dashboard/math.js')+'\n'+read('dashboard/local-chat.js')+'\nreturn {ask,rows,sum}')(D)
+const {ask,rows,sum,selectedRows,repeatPair}=new Function('D',read('dashboard/math.js')+'\n'+read('dashboard/local-chat.js')+'\nreturn {ask,rows,sum,selectedRows,repeatPair}')(D)
 let errors=0
-const cases=JSON.parse(read(0))
+const [cases,checks]=JSON.parse(read(0))
+for(const [f,[orders,gmv,cm,twice,buyers]] of checks){
+ const r=sum(selectedRows(f).filter(a=>a.band===f.band))
+ assert.equal(r.orders,orders)
+ assert(Math.abs(r.gross-gmv)<.005 && Math.abs(r.cm-cm)<.005)
+ assert.deepEqual(repeatPair(f),[twice,buyers])
+}
+console.log(checks.length,'M5 slices matched independent DuckDB checks')
 for(const [q,value] of cases){
  const a=await ask(q)
  if(value===null?a.kind!=='Clarification':!a.answer.includes(value)){

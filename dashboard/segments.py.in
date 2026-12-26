@@ -1,0 +1,33 @@
+import json
+seg=json.loads(zlib.decompress(base64.b64decode(segment_blob)))
+def sync_window():
+    st.session_state.hour_choice="All hours in window"
+def sync_hour():
+    h=st.session_state.hour_choice
+    if h!="All hours in window":
+        st.session_state.delivery_choice="Night" if h=="00–03" else "Day"
+def segment_filter(subset):
+    hour=st.selectbox("Hour band (IST)",["All hours in window","00–03","04–05","06–21","22–23"],key="hour_choice",on_change=sync_hour)
+    arm=st.selectbox("Experiment group",["All groups","Control","Free delivery"])
+    relevant=hour if hour!="All hours in window" else ("00–03" if band=="Night" else "Day")
+    current=band if hour=="All hours in window" else ("Night" if hour=="00–03" else "Day")
+    if hour!="All hours in window":
+        st.caption("Selected delivery window · "+current)
+    if arm!="All groups":
+        st.caption("Descriptive orders only. Store costs are allocated by order. Use Fee experiment for assignment effects.")
+    fields="city location week hours arm orders gross refunds revenue rider pack punctual overhead".split()
+    cells=pd.DataFrame(seg["rows"],columns=fields)
+    if arm!="All groups":
+        cells=cells[cells.arm==arm]
+    if hour!="All hours in window":
+        cells=cells[cells.hours==hour]
+    cells["band"]=cells.hours.map(lambda h:"Night" if h=="00–03" else "Day")
+    keys=["city","location","week","band"]
+    cells=cells.groupby(keys,as_index=False).sum(numeric_only=True)
+    out=cells.merge(subset[keys+["nights","idle"]],on=keys,how="inner")
+    return out,current,relevant,arm
+
+def repeat_pair(city,loc,window,arm,start,end):
+    scope=city if loc=="All stores" else city+"/"+loc
+    key="|".join([scope,window,arm])
+    return seg["repeats"][key][(start-1)*(18-start)//2+end-start]

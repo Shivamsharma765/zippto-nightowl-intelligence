@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory(prefix='nightowl-') as tmp:
             raise RuntimeError(file+'\n'+r.stdout[-2000:])
         log.append('\nPASS '+file)
         for line in r.stdout.splitlines():
-            if 'prompt checks' in line or file in ['tests/replay_denominator.py','scripts/package_dashboard.py'] or line.startswith(
+            if 'M5 slices' in line or 'prompt checks' in line or file in ['tests/replay_denominator.py','scripts/package_dashboard.py'] or line.startswith(
                     ('Ran ','OK','test_','All 12','Validated','Assignment,','Dashboard smoke')):
                 log.append(line)
         print('Passed',file,flush=True)

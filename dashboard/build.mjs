@@ -10,6 +10,12 @@ const rows=lines.map(line=>{
 if(rows.length!==10 || new Set(rows.map(r=>r.market+r.band)).size!==10) throw Error('Missing city or period')
 mkdirSync('dist',{recursive:true})
 const emit=(name,content)=>writeFileSync('dist/'+name,content)
+const repeatMap=JSON.parse(read('dashboard/snapshot.json')).segments.repeats
+for(const r of rows){
+ const key=[r.market==='All'?'All cities':r.market,r.band==='Night'?'00–03':'Day','All groups'].join('|')
+ const [repeat,buyers]=repeatMap[key][7]
+ r.repeat=(100*repeat/buyers).toFixed(2)+'%'
+}
 emit('index.html',read('dashboard/overview.html').replace('__ROWS__',JSON.stringify(rows).replaceAll('<','\\u003c')))
 emit('streamlit.html',read('dashboard/index.html'))
 emit('app.py',read('dashboard/release.py'))

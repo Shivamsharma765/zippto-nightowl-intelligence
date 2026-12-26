@@ -7,6 +7,8 @@ app = source.decode("utf-8-sig")
 engine = runpy.run_path(str(d/"assistant_engine.py"))
 bundle = {k: ast.literal_eval(re.search("^"+k+"=(.*)$",app,re.M)[1])
           for k in ("exp","bonus","BOOK")}
+encoded=ast.literal_eval(re.search('^segment_blob=(.*)$',app,re.M)[1])
+bundle['segments']=json.loads(zlib.decompress(base64.b64decode(encoded)))
 bundle.update(intents=engine["INTENTS"], cities=engine["CITIES"], fill=sorted(engine["FILL"]),
               choices=ast.literal_eval(next(n.value for n in ast.walk(ast.parse(app)) if isinstance(n,ast.Assign)
                                             and isinstance(n.targets[0],ast.Name) and n.targets[0].id=="choices")),

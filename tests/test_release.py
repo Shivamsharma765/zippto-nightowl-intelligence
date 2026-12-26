@@ -2,6 +2,29 @@ import unittest
 from streamlit.testing.v1 import AppTest
 
 class Release(unittest.TestCase):
+    def test_segments(self):
+        app=AppTest.from_file('dashboard/release.py',default_timeout=50).run()
+        def choose(label,value):
+            next(s for s in app.selectbox if s.label==label).set_value(value).run()
+            self.assertFalse(app.exception)
+        self.assertEqual(app.metric[4].value,'₹13,940,154.26')
+        self.assertEqual(app.metric[5].value,'85.72%')
+        choose('Experiment group','Control')
+        self.assertEqual(app.metric[0].value,'13,589')
+        choose('Experiment group','Free delivery')
+        self.assertEqual(app.metric[0].value,'15,754')
+        choose('Hour band (IST)','04–05')
+        self.assertIn('No deliveries',app.info[0].value)
+        choose('Hour band (IST)','22–23')
+        self.assertEqual(app.sidebar.radio[1].value,'Day')
+        app.sidebar.radio[0].set_value('Store explorer').run()
+        choose('City','Hyderabad')
+        choose('Store','Store 04')
+        self.assertEqual(app.metric[5].label,'Repeat rate')
+        app.sidebar.radio[1].set_value('Night').run()
+        self.assertFalse(app.exception)
+        self.assertEqual(next(s for s in app.selectbox if s.label=='Hour band (IST)').value,'All hours in window')
+
     def test_public_journey(self):
         app=AppTest.from_file('dashboard/release.py',default_timeout=50).run()
         self.assertEqual(app.metric[0].value,'29,343')

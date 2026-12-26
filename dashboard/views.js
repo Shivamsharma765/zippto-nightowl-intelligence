@@ -1,5 +1,5 @@
 const pages=['Unit economics','Store explorer','Fee experiment','Daytime behaviour','Demand forecast','Ask the data']
-const defaultFilters={city:'All cities',store:'All stores',band:'Night',start:1,end:8,refund:'Cost sheet'}
+const defaultFilters={city:'All cities',store:'All stores',band:'Night',hour:'All',arm:'All groups',start:1,end:8,refund:'Cost sheet'}
 const f={...defaultFilters}
 let page=0,rank=1,desc=false,search='',tableData,displayData,level=95,volume=B.outlook.at(-1).orders,delta=0,field='frequency'
 const refunds={'Cost sheet':0,'Reverse 22%':.22,'Full refund loss':1}
@@ -14,24 +14,29 @@ const range=(n,m)=>Array.from({length:m-n+1},(_,i)=>i+n)
 function filters(){
  if(page>1){$('#filters').innerHTML='';return}
  const stores=[...new Set(rows.filter(a=>a.city===f.city).map(a=>a.location))]
- $('#filters').innerHTML=select('city','City',['All cities',...cities],f.city)+(stores.length?select('store','Store',['All stores',...stores],f.store):'')+select('band','Delivery window',['Night','Day'],f.band)+select('start','From week',range(1,8),f.start)+select('end','Through week',range(1,8),f.end)+select('refund','Refund treatment',Object.keys(refunds),f.refund)+'<button onclick="resetFilters()">Reset filters</button>'
+ $('#filters').innerHTML=select('city','City',['All cities',...cities],f.city)+(stores.length?select('store','Store',['All stores',...stores],f.store):'')+select('band','Delivery window',['Night','Day'],f.band)+select('hour','Hour band (IST)',['All','00–03','04–05','06–21','22–23'],f.hour)+select('arm','Experiment group',['All groups','Control','Free delivery'],f.arm)+select('start','From week',range(1,8),f.start)+select('end','Through week',range(1,8),f.end)+select('refund','Refund treatment',Object.keys(refunds),f.refund)+'<button onclick="resetFilters()">Reset filters</button>'
  all('#filters select').forEach(el=>el.onchange=()=>{
   f[el.id]=['start','end'].includes(el.id)?+el.value:el.value
+  if(el.id==='band')f.hour='All'
+  if(el.id==='hour'&&f.hour!=='All')f.band=f.hour==='00–03'?'Night':'Day'
   if(el.id==='city')f.store='All stores'
   if(f.start>f.end){if(el.id==='start')f.end=f.start;else f.start=f.end}
   search='';render();$('#'+el.id).focus({preventScroll:true})
  })
 }
 function resetFilters(){Object.assign(f,defaultFilters);search='';render()}
-const cols=['Area','CM / order','Total CM','Orders','On time %','Refund %','AOV','Store-nights','Idle nights']
+const cols=['Area','CM / order','Total CM','Orders','On time %','Refund %','AOV','Store-nights','Idle nights','Total GMV']
 function operations(){
  const {city,store,start,end,band,refund}=f,share=refunds[refund]
- const slice=rows.filter(r=>(city==='All cities'||r.city===city)&&(store==='All stores'||r.location===store)&&r.week>=start&&r.week<=end)
+ const slice=selectedRows(f)
  const chosen=slice.filter(r=>r.band===band)
- if(!chosen.length)return hero(city+' · '+store,'No night service here','Choose Day or another store to explore this period.')
+ const scope=[city,store,band,f.hour==='All'?'Full window':f.hour+' IST',f.arm,refund].join(' / ')
+ if(!chosen.length)return hero(scope,'No deliveries in this selection','Weeks '+start+'–'+end+' · No delivered orders were recorded here. Repeat rate and unit metrics are undefined.')+kpis([['Deliveries','0'],['Total GMV',money(0)],['Repeat rate','—'],['CM / order','—']])
+ const [twice,buyers]=repeatPair(f)
  const r=sum(chosen,share),n=r.orders
- let out=hero([city,store,band,refund].join(' / '),band+' deliveries '+(r.cm<0?'lose ':'earn ')+money(Math.abs(r.unit))+' per order',dates[start-1]+' – '+['04 Oct','11 Oct','18 Oct','25 Oct','01 Nov','08 Nov','15 Nov','22 Nov'][end-1]+' 2026 · Before store costs '+money(r.before/n)+' per delivery · Store allocation '+money(r.overhead/n))
- out+=kpis([['Deliveries',num(n)],['Contribution',money(r.cm)],['Average order',money(r.aov)],['On time',num(r.on,1)+'%']])
+ let out=hero(scope,band+' deliveries '+(r.cm<0?'lose ':'earn ')+money(Math.abs(r.unit))+' per order',dates[start-1]+' – '+['04 Oct','11 Oct','18 Oct','25 Oct','01 Nov','08 Nov','15 Nov','22 Nov'][end-1]+' 2026 · Before store costs '+money(r.before/n)+' per delivery · Store allocation '+money(r.overhead/n))
+ out+=kpis([['Deliveries',num(n)],['Contribution',money(r.cm)],['Average order',money(r.aov)],['On time',num(r.on,1)+'%'],['Total GMV',money(r.gross)],['Repeat rate',num(100*twice/buyers,2)+'%']])
+ out+='<p class="sample">'+num(twice)+' of '+num(buyers)+' distinct buyers placed at least two delivered orders in this selection. '+(f.arm==='All groups'?'':'Group totals describe deliveries and allocated costs. Use Fee experiment for effects per assigned customer.')+'</p>'
  if(page===0){
   const weeks=range(start,end)
   const series=['Day','Night'].map(name=>({name,y:weeks.map(w=>sum(slice.filter(a=>a.week===w&&a.band===name),share).unit)})).filter(s=>s.y.every(Number.isFinite))
@@ -40,11 +45,11 @@ function operations(){
  const area=a=>store!=='All stores'?dates[a.week-1]:city==='All cities'&&!page?a.city:a.city+' · '+a.location
  tableData=[...new Set(chosen.map(area))].map(k=>{
   const t=sum(chosen.filter(a=>area(a)===k),share)
-  return [k,t.unit,t.cm,t.orders,t.on,t.ref,t.aov,t.nights,t.idle]
+  return [k,t.unit,t.cm,t.orders,t.on,t.ref,t.aov,t.nights,t.idle,t.gross]
  })
  out+=card(page?'Store performance':'Compare operating areas',store==='All stores'?'Select an area to drill down. Store numbers are local to each city.':'Weekly breakdown for this store.',
  '<div class="lineup">'+select('rank','Rank by',cols.slice(1),cols[rank])+'<label>Search breakdown<input id="search" type="search" value="'+escapeHTML(search)+'"></label><button class="ctl" onclick="downloadCSV()">Download CSV ↓</button></div><div id="ranks"></div>')
- return out+detail('How to read these numbers','<p>Night covers 00:00–03:59 IST. Contribution equals 22% of discounted GMV plus delivery fees less rider, packaging and night store costs. Totals are divided by delivered orders. AOV uses gross merchandise value. On time means actual minutes ≤ promised minutes.</p><p>₹2,300 per enabled store-night including zero orders. This slice includes '+r.nights+' store-nights and '+r.idle+' idle nights. Daytime overhead is unspecified.</p><p>Refund % is refunded rupees divided by gross GMV, attributed to the original placement. The cost sheet leaves refund liability unspecified. Reverse 22% removes merchandise margin on refunds. Full refund loss deducts the entire refund.</p>')
+ return out+detail('How to read these numbers','<p>Night covers 00:00–03:59 IST. Contribution equals 22% of discounted GMV plus delivery fees less rider, packaging and night store costs. Totals are divided by delivered orders. AOV uses gross merchandise value. On time means actual minutes ≤ promised minutes.</p><p>₹2,300 per enabled store-night including zero orders. Store-nights reflect coverage across both groups. Fixed costs follow the original order allocations. This slice includes '+r.nights+' store-nights and '+r.idle+' idle nights. Daytime overhead is unspecified.</p><p>Refund % is refunded rupees divided by gross GMV, attributed to the original placement. The cost sheet leaves refund liability unspecified. Reverse 22% removes merchandise margin on refunds. Full refund loss deducts the entire refund.</p>')
 }
 function drill(i){
  if(f.store!=='All stores')return

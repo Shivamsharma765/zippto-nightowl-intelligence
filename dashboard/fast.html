@@ -47,6 +47,10 @@ dialog{background:#111;color:white;border:1px solid #555;border-radius:14px;widt
 #plot{min-height:320px}
 @media(max-width:900px){.panels{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#tabs{display:grid!important;grid-template-columns:repeat(3,1fr)}#tabs button{font-size:13px;white-space:normal;padding:5px}}
 @media(max-width:620px){.intro{padding:17px}.intro p{font-size:13px}.intro small{letter-spacing:.7px}.kpis article{padding:12px}.kpis strong{font-size:clamp(16px,4.5vw,22px)}.rank{grid-template-columns:100px 1fr 90px;gap:6px;font-size:12px}.actions a:not(.primary){display:block;font-size:12px;padding:9px}.brand span{display:inline}.brand{font-size:15px}.lineup label{flex-basis:110px}#filters label{flex-basis:40%}#filters button{flex:1 1 40%}select{font-size:13px}.chart text{font-size:14px}}
+.sample{margin:0 0 16px;font-size:14px}
+#filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#view>.kpis:has(article:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){#filters,#view>.kpis:has(article:nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <header>__BRAND__<nav class="actions"><a href="./">← Overview</a></nav></header>
 <main><nav id="tabs" aria-label="Analytics"></nav><section id="filters"></section><div id="view"></div></main>

@@ -17,3 +17,20 @@ function sum(set,share=0){
  return r
 }
 const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+
+const coverage=new Map(rows.map(r=>[[r.city,r.location,r.week,r.band].join('|'),r]))
+const segments=D.segments.rows.map(([city,location,week,hour,arm,orders,gross,refunds,revenue,rider,pack,punctual,overhead])=>{
+ const band=hour==='00–03'?'Night':'Day'
+ const base=coverage.get([city,location,week,band].join('|'))
+ return {city,location,week,hour,arm,band,orders,gross,refunds,revenue,rider,pack,punctual,overhead,nights:base.nights,idle:base.idle}
+})
+function selectedRows({city,store,start,end,hour,arm}){
+ // Use the original totals for combined arms. Specific daytime bands have no fixed night costs.
+ const source=arm==='All groups'&&(hour==='All'||hour==='00–03')?rows:segments
+ return source.filter(r=>(city==='All cities'||r.city===city)&&(store==='All stores'||r.location===store)&&r.week>=start&&r.week<=end&&(arm==='All groups'||arm===r.arm)&&(hour==='All'||hour==='00–03'&&r.band==='Night'||hour===r.hour))
+}
+function repeatPair({city,store,start,end,hour,arm,band}){
+ const scope=store==='All stores'?city:city+'/'+store
+ const windowKey=hour==='All'?(band==='Night'?'00–03':'Day'):hour
+ return D.segments.repeats[[scope,windowKey,arm].join('|')]?.[(start-1)*(18-start)/2+end-start]||[0,0]
+}
