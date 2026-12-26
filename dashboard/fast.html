@@ -51,13 +51,39 @@ dialog{background:#111;color:white;border:1px solid #555;border-radius:14px;widt
 #filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 #view>.kpis:has(article:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:760px){#filters,#view>.kpis:has(article:nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+[hidden]{display:none!important}
+.actions{gap:5px}.actions button{padding:9px 16px;color:#CDCBCA;font-size:14px;border-radius:9px;border:1px solid #383838}
+.actions [aria-pressed=true]{background:#cf0031;color:#fff;border-color:#ff1749}
+#overview{max-width:1210px;margin:auto}#overview .filter select{width:auto}
+#overview .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+#overview .bars label{display:block;font-size:14px}
+#runtime{width:100%;height:calc(100dvh - 80px);min-height:520px;border:0;display:block;background:#080808}
+footer{flex-wrap:wrap}
+@media(max-width:680px){header{height:auto;flex-wrap:wrap;padding:10px 0}.actions{width:100%}.actions button{flex:1;padding:8px 4px;font-size:13px}#overview .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#runtime{height:calc(100dvh - 122px)}}
 </style></head><body>
-<header>__BRAND__<nav class="actions"><a href="./">← Overview</a></nav></header>
-<main><nav id="tabs" aria-label="Analytics"></nav><section id="filters"></section><div id="view"></div></main>
-<footer>Zippto v1.1 · Delivered orders · IST · INR <a href="./streamlit.html">Original Streamlit app ↗</a><a href="https://github.com/Shivamsharma765/zippto-nightowl-intelligence">Methods &amp; evidence ↗</a></footer>
+<header>__BRAND__<nav class="actions" aria-label="Workspace"><button data-mode="overview">Overview</button><button data-mode="analytics" aria-pressed="true">Dashboard</button><button data-mode="python">Streamlit</button></nav></header>
+<main><section id="overview" hidden>__SUMMARY__</section>
+<section id="python" hidden><iframe title="Zippto Streamlit analytics" id="runtime"></iframe></section>
+<section id="analytics"><nav id="tabs" aria-label="Analytics"></nav><section id="filters"></section><div id="view"></div></section></main>
+<footer>Zippto v1.1 · Delivered orders · IST · INR <a href="https://github.com/Shivamsharma765/zippto-nightowl-intelligence/blob/main/reports/Zippto_Full_Report.pdf">Full report ↗</a><a href="https://github.com/Shivamsharma765/zippto-nightowl-intelligence/blob/main/reports/Zippto_CFO_memo.pdf">CFO memo ↗</a><a href="https://github.com/Shivamsharma765/zippto-nightowl-intelligence">Methods &amp; evidence ↗</a></footer>
 <dialog><button class="ctl" onclick="this.parentNode.close()">Close chart</button><div id="plot"></div></dialog>
 <script>
 'use strict'
 const D=__DATA__
 __JS__
+const runtimeMarkup=__RUNTIME__
+const embedded=document.getElementById('runtime')
+for(const button of all('[data-mode]')){
+ button.onclick=()=>{
+  const target=button.dataset.mode
+  for(const item of all('[data-mode]')){
+   const active=item===button
+   item.setAttribute('aria-pressed',String(active))
+   document.getElementById(item.dataset.mode).hidden=!active
+  }
+  if(target==='python'&&!embedded.hasAttribute('srcdoc')) embedded.srcdoc=runtimeMarkup
+  if(target==='python')embedded.contentWindow?.dispatchEvent(new Event('resize'))
+  scrollTo(0,0)
+ }
+}
 </script></body></html>

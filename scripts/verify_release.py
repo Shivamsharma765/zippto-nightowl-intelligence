@@ -65,7 +65,7 @@ with tempfile.TemporaryDirectory(prefix='nightowl-') as tmp:
             expected=7 if p.name=='Zippto_Full_Report.pdf' else 1
             ok=contents(p)==contents(dst) and len(contents(p))==expected
             for pdf in [p,dst]:
-                assert any(a.get_object().get('/A',{}).get('/URI')=='https://zippto-nightowl-intelligence.vercel.app/explore.html' for a in PdfReader(pdf).pages[0]['/Annots'])
+                assert any(a.get_object().get('/A',{}).get('/URI')=='https://zippto-nightowl-intelligence.vercel.app/' for a in PdfReader(pdf).pages[0]['/Annots'])
             method=f'{expected}-page text and Vercel link'
         else:
             ok=p.read_text(encoding='utf-8-sig')==dst.read_text(encoding='utf-8-sig')

@@ -81,7 +81,7 @@ for title,paragraphs in [
     for s in paragraphs:y=para(y,s,10.3)+6
     y+=14
 assert y<788,y
-for x,label,url in [(36,'Streamlit dashboard','https://zippto-nightowl-intelligence.vercel.app/streamlit.html'),(210,'Fast dashboard','https://zippto-nightowl-intelligence.vercel.app/explore.html'),(380,'Source and verification','https://github.com/Shivamsharma765/zippto-nightowl-intelligence')]:
+for x,label,url in [(36,'Dashboard and Streamlit','https://zippto-nightowl-intelligence.vercel.app/'),(380,'Source and verification','https://github.com/Shivamsharma765/zippto-nightowl-intelligence')]:
     text(x,778,label,10,'B',teal);c.linkURL(url,(x,H-783,x+132,H-765))
 c.showPage()
 page(3,'Twelve answers at a glance')

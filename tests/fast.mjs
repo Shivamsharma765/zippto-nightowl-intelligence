@@ -2,7 +2,11 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const read=path=>fs.readFileSync(path,'utf8')
 const D=JSON.parse(read('dashboard/snapshot.json'))
-const html=read('dist/explore.html')
+const html=read('dist/index.html')
+for(const mode of ['analytics','python','overview']) assert(html.includes('data-mode="'+mode+'"'))
+assert(html.includes('embedded.srcdoc=runtimeMarkup'))
+assert(!/href="\.\/(explore|streamlit)\.html"/.test(html))
+for(const name of ['explore','streamlit'])assert(read('dist/'+name+'.html').includes('url=./'))
 new Function(html.split('<script>')[1].split('</script>')[0])
 const {ask,rows,sum,selectedRows,repeatPair}=new Function('D',read('dashboard/math.js')+'\n'+read('dashboard/local-chat.js')+'\nreturn {ask,rows,sum,selectedRows,repeatPair}')(D)
 let errors=0
