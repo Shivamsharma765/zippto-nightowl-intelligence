@@ -16,7 +16,7 @@ The automated checks and both implementations were authored by Codex. Separate c
 |Build cleaned tables and explain refunds|[Order and cost transformations](../scripts/economics.sql) and [reconciliation](../tests/test_economics.py)|Who funds the merchandise refund?|
 |Answer all 12 questions|[SQL](../scripts/answers.sql) and a [second calculation from CSV](../tests/verify_answers.py)|Correct arithmetic still depends on the definitions.|
 |Test the experiment and incremental economics|[Customer-level SQL](../scripts/experiment.sql), [inference](../scripts/experiment.py) and [raw checks](../tests/test_experiment.py)|Target allocation and assignment generation are undocumented.|
-|Build and publicly deploy the dashboard|[Packaging](../scripts/package_dashboard.py), [app tests](../tests/test_dashboard.py) and [live app](https://zippto-night-owl-765.noisybrass256.chatgpt.site/)|A hosted snapshot requires regeneration after input changes.|
+|Build and publicly deploy the dashboard|[Packaging](../scripts/package_dashboard.py), [app tests](../tests/test_dashboard.py) and [live app](https://zippto-nightowl-intelligence.vercel.app/explore.html)|A hosted snapshot requires regeneration after input changes.|
 |Write the CFO recommendation|[One-page memo](../reports/Zippto_CFO_memo.pdf) and [rationale](cfo_walkthrough.md)|Which shifts can actually be removed without service harm?|
 |Document AI mistakes and prepare the walkthrough|[Replay](../tests/replay_denominator.py), [verification run](../reports/m7_evidence.txt) and [practice guide](walkthrough.md)|Understanding must be demonstrated by the participant.|
 
@@ -65,3 +65,9 @@ The quick replay uses the existing processed data. A full rebuild requires the o
 ## Phase 11 release
 
 Codex assembled the six views, wrote the integrated test and documentation, ran the clean rebuild and published the code and site. The initial test targeted a radio by position. It selected the wrong control once the main pane contained a second radio. The corrected test scopes selectors to the sidebar and main pane. Codex also asserted a second chat response after asking only one question. Adding the Hyderabad follow-up fixed the IndexError and checked its actual answer. These were test mistakes. See [the corrected test](../tests/test_release.py) and [release results](../reports/release_evidence.txt). No participant review is implied.
+
+## Vercel and final review
+
+Codex implemented the responsive overview and JavaScript client, adapted the local TF-IDF engine, connected GitHub and Vercel, tested all six production views and updated the evidence and walkthrough. The participant requested the design and speed changes. These checks were automated or performed by Codex.
+
+A first test importer tried to read dynamic Python expressions as literal expected answers. After that error was fixed it incorrectly classified two valid UI questions, Mumbai night orders and Q6, as refusal cases. Codex restricted the importer to the intended supported and rejection lists and kept the generated 64-slice comparisons separate. See [the importer](../tests/test_fast.py) and [browser logic tests](../tests/fast.mjs). The final review also found an obsolete dashboard link in the CFO PDF. The generator and verifier now check the PDF link directly.

@@ -2,16 +2,20 @@
 
 # Night Owl | Dashboard walkthrough
 
-[Open the public dashboard](https://zippto-night-owl-765.noisybrass256.chatgpt.site/)
+[Open the public dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html)
 
 ## A two-minute demonstration
 
 1. Start at **Unit economics** with all cities, night, weeks 1-8 and the cost-sheet treatment. The INR 48.71 contribution before store costs cannot cover INR 70.23 of store costs. The resulting loss of INR 21.52 per delivery reconciles to Phase 2. Hover over weekly points and the cost bars to trace it.
 2. Switch to Day. Contribution rises to INR 97.17. Return to Night and change the refund policy. Reversing 22% of refunds gives INR 24.36 loss per order. Full liability gives INR 34.44 loss. The source leaves liability open. This sensitivity check shows the conclusion survives the choice.
-3. Reset to Cost sheet. Rank the cities by CM / order and then Total CM. Hyderabad loses the most per order while Gurugram loses the most rupees in total. Select Hyderabad, then Store explorer, then Store 01. Narrow the week range. A single store shows weekly rows. Download this breakdown exports only the displayed summary.
+3. Reset to Cost sheet. Rank the cities by CM / order and then Total CM. Hyderabad loses the most per order while Gurugram loses the most rupees in total. Select Hyderabad, then Store explorer, then Store 01. Narrow the week range. A single store shows weekly rows. Download CSV exports only the displayed summary.
 4. Open Fee experiment. The group means include 33,032 non-buyers. Explain why lift of 14.85% coexists with a night contribution decline of INR 12.48 per assigned customer. Point to the week 8 interval spanning zero. The formal decay test and model assumptions are in [Phase 4](experiment.md).
 
-## Design choices
+## Current Vercel client
+
+The default client computes filters locally in JavaScript. Use From week and Through week to narrow dates. Expand opens Plotly on demand. Download CSV exports the filtered breakdown. The [transfer checks](../reports/vercel_check.txt) cover the public files.
+
+## Original Streamlit implementation and historical deployment
 
 |Choice|Why it matters|
 |---|---|

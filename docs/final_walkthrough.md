@@ -1,6 +1,6 @@
 # Five-minute walkthrough and defence
 
-Use the [live app](https://zippto-night-owl-765.noisybrass256.chatgpt.site/) and keep the [memo](../reports/Zippto_CFO_memo.pdf) open. [Detailed Q&A](walkthrough.md) covers the first seven phases. The notes below tie the bonus features to the decision.
+Use the [live app](https://zippto-nightowl-intelligence.vercel.app/explore.html) and keep the [memo](../reports/Zippto_CFO_memo.pdf) open. [Detailed Q&A](walkthrough.md) covers the first seven phases. The notes below tie the bonus features to the decision.
 
 ## 1. Establish the loss
 
@@ -37,3 +37,17 @@ Ask “Night orders in Mumbai”, then “And Hyderabad?” (5,061). Ask “Q6�
 **Why separate filters?** Operations filters change the transaction slice. Applying them to the experiment could remove non-buyers, and applying them to the forecast would imply a model fitted to that slice. Independent screens preserve each denominator. Ask the data takes its scope from the question.
 
 **What did AI actually do?** Codex generated code, ran tests, drafted analysis and published the release. Show [the correction log](AI_USAGE.md) and [clean rebuild](../reports/release_evidence.txt). Explain one error and the check that caught it. Claim only manual checks you personally performed. A reproducible number can still reflect a debatable business assumption.
+
+## 6. Explain the Vercel release
+
+**Where is the report?** Open the [one-page CFO decision](../reports/Zippto_CFO_memo.pdf). Its Dashboard link opens [the six-view Vercel app](https://zippto-nightowl-intelligence.vercel.app/explore.html). The [overview](https://zippto-nightowl-intelligence.vercel.app/) is a separate summary.
+
+**What changed?** The earlier browser build downloaded a Python runtime and loaded Streamlit and Plotly before displaying results. Python still cleans the orders, runs the statistical analysis and creates the verified reference release. The new page embeds the 352 store-week aggregates and supporting summaries. JavaScript draws the charts and recalculates filtered results locally. Plotly downloads when I expand a chart. The Streamlit version remains available from the footer.
+
+**How fast is it?** The latest three requests gave median transfer times of 0.167 seconds for the overview and 0.351 seconds for the dashboard. The dashboard transferred about 43 KB compressed. The samples measure HTTP downloads only. They cannot establish identical load times, a speedup factor or time to first interaction. The reliable improvement is that the initial view no longer waits for Python.
+
+**How do I know the numbers survived the rewrite?** Show the [test results](../reports/release_evidence.txt). The tests compare 64 city, window and week combinations across six metrics with Python. They also check all 12 SQL answers, unsupported requests and follow-ups. Five geographical scopes times two windows times three refund assumptions give 30 contribution comparisons. These use shared underlying data, so the independent raw CSV checks for the original SQL are important.
+
+**What should I demonstrate?** Select Hyderabad, then Store explorer and Store 04. Expect 1,298 night deliveries and a loss of ₹48.53 each at the default cost sheet. Reset filters, switch to Full refund loss and show the network loss of ₹34.44 per delivery. Expand the forecast chart to demonstrate zoom. Ask “Forecast night demand” and compare 14,152 deliveries with the forecast panel. Open the evidence. Explain that the model was trained at the historical cutoff.
+
+**What could still fail?** Expanded Plotly charts need network access. The core figures and local chatbot work from the embedded snapshot. A snapshot must be regenerated when the input changes. A local retrieval model can misclassify a question. Read the scope and check the cited table before using the result.

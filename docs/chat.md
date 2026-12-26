@@ -1,3 +1,5 @@
+**Vercel release** · Open [Ask the data](https://zippto-nightowl-intelligence.vercel.app/explore.html) using the top navigation. The [browser implementation](../dashboard/local-chat.js) shares the Python vocabulary, thresholds and evidence. The standalone instructions below describe the Python reference.
+
 > Phase 11 update · [GitHub publication and live dashboard](../SUBMISSION.md) now include all bonuses. Older deployment notes are historical.
 
 # Ask Zippto | Phase 10 walkthrough

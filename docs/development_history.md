@@ -28,3 +28,12 @@ This snapshot ends at the code revision used for the M7 rebuild. The final docum
 - [Evidence](../reports/m7_evidence.txt) records the tested SHA, eight successful entry points, 15 unit tests, 12 answer cross-checks and 26 matching output comparisons. Dashboard smoke checks and the error replay are additional checks. The PDF comparison covers extracted text and page count.
 
 Earlier phases were implemented with Codex. Commits represent actual saved work. No new timestamps or reconstructed commits have been assigned to earlier failures.
+
+## Vercel release milestones
+
+- 3d3f992 connected the static build to Vercel.
+- 6ca5a26 separated the lightweight overview from Python startup.
+- 944412a added all six browser views and parity tests.
+- 990f647 extended the clean rebuild to the client and updated the PDF destination.
+
+The verification log identifies the implementation commit tested. Later documentation and evidence commits package those results. Use the [Git history](https://github.com/Shivamsharma765/zippto-nightowl-intelligence/commits/main/) for the full sequence.

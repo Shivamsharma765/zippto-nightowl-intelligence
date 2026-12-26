@@ -10,7 +10,7 @@ Use these answers as study notes. Explain the logic in your own words. Do not sa
 |---|---|---|
 |0:00–0:40|[CFO memo](../reports/Zippto_CFO_memo.pdf)|29,343 night orders lost ₹6.32 lakh in contribution. Keep the fee and test coverage before expanding.|
 |0:40–1:25|[Row flow](../reports/flow.csv)|Walk from raw events to a unique delivered order and its attached refund.|
-|1:25–2:15|[Live dashboard](https://zippto-night-owl-765.noisybrass256.chatgpt.site/)|Switch Night to Day, restore Night and change refund policy. Explain why each number moves.|
+|1:25–2:15|[Live dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html)|Switch Night to Day, restore Night and change refund policy. Explain why each number moves.|
 |2:15–3:15|[Replay result](../reports/m7_evidence.txt)|Show that the order totals were right while 1,666 people were missing from the averages.|
 |3:15–4:15|[Experiment](experiment.md)|Explain the 14.85% lift, fading response and ₹12.48 night contribution loss per assigned customer.|
 |4:15–5:00|[AI disclosure](AI_USAGE.md)|Explain AI involvement, a limitation and the next decision that needs human judgement.|
@@ -127,7 +127,7 @@ Actual night contribution already reflects the observed waiver policy. The exper
 Store selection identifies purchasers. The experiment needs everyone assigned. The operational view uses 352 store-week-band summaries while the experiment presents fixed aggregate results. The public client contains no customer-level rows. Aggregation is the safeguard. Compression alone offers no confidentiality.
 
 **34. Is the dashboard on GitHub?**  
-Phase 11 resolved the earlier 403 through authenticated Git. The public repository contains the history and dashboard/release.py. Sites hosts the live browser build separately.
+Phase 11 resolved the earlier 403 through authenticated Git. The public repository contains the history and dashboard/release.py. Vercel serves the [fast dashboard](https://zippto-nightowl-intelligence.vercel.app/explore.html) from dashboard/build.mjs. See the [current demo](final_walkthrough.md).
 
 **35. What could reverse your recommendation?**  
 Evidence that longer-run customer value exceeds the fee loss, a profitable targeted offer or genuinely avoidable coverage costs could justify another decision. Preserve a comparison group, check the full catchment and measure lost orders, service quality and contribution together. Four weeks is an initial trial proposal, not a powered experiment.
