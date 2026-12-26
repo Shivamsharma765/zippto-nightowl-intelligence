@@ -44,4 +44,4 @@ def segments():
                 arr=repeats.setdefault('|'.join(k),[None]*36)
                 arr[(start-1)*(18-start)//2+end-start]=[twice[k],len(counts)]
     assert repeats['All cities|00–03|All groups'][7]==[7687,8968]
-    return dict(rows=[list(a[:5])+[float(v) for v in a[5:]] for a in table],repeats=repeats)
+    return dict(rows=[list(a[:5])+[float(v) for v in a[5:]] for a in table],repeats=dict(sorted(repeats.items())))
